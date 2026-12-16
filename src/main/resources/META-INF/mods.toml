@@ -10,7 +10,7 @@ logoFile="logo.png"
 authors="Show Control Essentials"
 description='''
 A small show-control essentials addon for Theatrical. It adds a white redstone MIDI Interface,
-a colour-configurable MIDI Button.
+a colour-configurable MIDI Button and decorative models of the grandMA consoles.
 Use them to trigger cues, sequences, macros and executors in grandMA3 (or any other
 MIDI-capable show-control software) from Minecraft.
 '''

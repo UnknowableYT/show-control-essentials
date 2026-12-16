@@ -4,7 +4,7 @@
 > change. Beta will be announced when it is ready.
 >
 > **Versioning:** `0.1.x-alpha.n` for alpha feature updates and `0.1.x-bugs.n` for
-> bug-fix-only builds (current: `0.1.1-bugs.1`).
+> bug-fix-only builds (current: `0.1.2-alpha.1`).
 
 **Show Control Essentials** is a small Forge 1.20.1 show-control addon for Minecraft. It adds
 a **MIDI Interface** block and a pressable **MIDI Button**, both of which send configurable
@@ -37,13 +37,14 @@ idea: put it on a redstone line, configure it, done.
 - **MIDI Button** - a vanilla-style stone button (place it on a floor, wall or ceiling) that
   sends a momentary Note On/Off (or CC pulse) when right-clicked. It comes in 16 stage
   colours; the colour row in the GUI can be clicked or scrolled.
-- Both blocks appear only in the **Show Control Essentials** creative tab.
-- All block and item textures are 16x16.
+- **Decorative grandMA consoles** - 25 detailed, life-size, non-working models (see below).
+- Everything appears only in the **Show Control Essentials** creative tab.
+- The MIDI block and button textures are 16x16; the consoles use detailed OBJ models.
 
 ## Install
 
 1. Close Minecraft.
-2. Put `showcontrolessentials-forge-1.20.1-0.1.1-bugs.1.jar` in your Theatrical profile's `mods` folder.
+2. Put `showcontrolessentials-forge-1.20.1-0.1.2-alpha.1.jar` in your Theatrical profile's `mods` folder.
 3. Start the Theatrical profile with Forge 1.20.1.
 
 No dependencies other than Forge. Theatrical / Extra Lights are optional.
@@ -66,7 +67,9 @@ Redstone     Stone Button Redstone
 Iron Ingot   Redstone     Iron Ingot
 ```
 
-Both blocks are in the **Show Control Essentials** creative tab only. They are not added to
+**Consoles** - cut any console from an **Iron Block** in a stonecutter.
+
+Everything is in the **Show Control Essentials** creative tab only. Nothing is added to
 Theatrical's tab or the vanilla redstone tab.
 
 ## Using the block
@@ -100,6 +103,20 @@ signal of 1-15 is enough; the block does not need a full 15.
   mint, cyan, azure, blue, violet, purple, magenta, pink, warm white, cool white). Scroll over
   the row or click the button to change it; the block updates immediately after saving.
 - The colour is stored on the block state, so it is per-button and survives restarts.
+
+## Decorative consoles
+
+Non-working props at real size (1 block = 1 m), with glowing screens. They face you when placed.
+Full-size consoles are wider than a block and take up two; placing needs room for both halves.
+
+- **grandMA:** full-size, light, ultra-light, micro, pico, replay unit
+- **grandMA2:** full-size, light, ultra-light, replay unit, fader wing, MA onPC command wing,
+  MA onPC fader wing
+- **grandMA3:** full-size, full-size CRV, light, light CRV, compact XT, compact, extension,
+  replay unit, onPC command wing XT, onPC command wing, onPC fader wing, onPC rack-unit
+
+The models and screen artwork were made from scratch for this mod. It is a fan project and is not
+affiliated with or endorsed by MA Lighting; grandMA is their trademark.
 
 ## Bugs and suggestions
 
@@ -240,6 +257,13 @@ The jar is written to `build/libs/`. The block textures and logo can be regenera
 
 ```powershell
 java tools\GenerateAssets.java
+```
+
+The consoles (models, textures, icons, hitboxes, recipes) are generated too; this needs Python with
+Pillow and numpy:
+
+```powershell
+python tools\consoles\build.py
 ```
 
 The MIDI logic can be tested without Minecraft:
