@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "showcontrolessentials:block/console/grandma2_replay_unit"
+    },
+    "facing=east": {
+      "model": "showcontrolessentials:block/console/grandma2_replay_unit",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "showcontrolessentials:block/console/grandma2_replay_unit",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "showcontrolessentials:block/console/grandma2_replay_unit",
+      "y": 270
+    }
+  }
+}

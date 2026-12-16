@@ -1,0 +1,51 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_iron_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:iron_block"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_iron_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "showcontrolessentials:grandma1_full_size",
+      "showcontrolessentials:grandma1_light",
+      "showcontrolessentials:grandma1_ultra_light",
+      "showcontrolessentials:grandma1_micro",
+      "showcontrolessentials:grandma1_pico",
+      "showcontrolessentials:grandma1_replay_unit",
+      "showcontrolessentials:grandma2_full_size",
+      "showcontrolessentials:grandma2_light",
+      "showcontrolessentials:grandma2_ultra_light",
+      "showcontrolessentials:grandma2_replay_unit",
+      "showcontrolessentials:grandma2_fader_wing",
+      "showcontrolessentials:grandma2_onpc_command_wing",
+      "showcontrolessentials:grandma2_onpc_fader_wing",
+      "showcontrolessentials:grandma3_full_size",
+      "showcontrolessentials:grandma3_full_size_crv",
+      "showcontrolessentials:grandma3_light",
+      "showcontrolessentials:grandma3_light_crv",
+      "showcontrolessentials:grandma3_compact_xt",
+      "showcontrolessentials:grandma3_compact",
+      "showcontrolessentials:grandma3_extension",
+      "showcontrolessentials:grandma3_replay_unit",
+      "showcontrolessentials:grandma3_onpc_command_wing_xt",
+      "showcontrolessentials:grandma3_onpc_command_wing",
+      "showcontrolessentials:grandma3_onpc_fader_wing",
+      "showcontrolessentials:grandma3_onpc_rack_unit"
+    ]
+  }
+}

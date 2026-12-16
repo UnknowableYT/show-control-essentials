@@ -20,6 +20,7 @@ public final class ModCreativeTabs {
                     .displayItems((params, output) -> {
                         output.accept(ModBlocks.MIDI_INTERFACE_ITEM.get());
                         output.accept(ModBlocks.MIDI_BUTTON_ITEM.get());
+                        ModBlocks.CONSOLE_ITEMS.values().forEach(item -> output.accept(item.get()));
                     })
                     .build());
 

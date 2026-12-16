@@ -1,0 +1,10 @@
+# body follows the world light, glow (screens, LEDs) is always lit
+newmtl body
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #tex
+
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #tex
