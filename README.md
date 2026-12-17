@@ -37,7 +37,7 @@ idea: put it on a redstone line, configure it, done.
 - **MIDI Button** - a vanilla-style stone button (place it on a floor, wall or ceiling) that
   sends a momentary Note On/Off (or CC pulse) when right-clicked. It comes in 16 stage
   colours; the colour row in the GUI can be clicked or scrolled.
-- **Decorative grandMA consoles** - 25 detailed, life-size, non-working models (see below).
+- **Decorative grandMA consoles** - 25 detailed, non-working models (see below).
 - Everything appears only in the **Show Control Essentials** creative tab.
 - The MIDI block and button textures are 16x16; the consoles use detailed OBJ models.
 
@@ -106,8 +106,9 @@ signal of 1-15 is enough; the block does not need a full 15.
 
 ## Decorative consoles
 
-Non-working props at real size (1 block = 1 m), with glowing screens. They face you when placed.
-Full-size consoles are wider than a block and take up two; placing needs room for both halves.
+Non-working props at 1.5x real size, to match RackWorks desks, with glowing screens. They face you when placed.
+Full-size and light consoles and the compact XT (but not the grandMA ultra-light) are wider than a
+block and take up two; placing needs room for both halves.
 
 - **grandMA:** full-size, light, ultra-light, micro, pico, replay unit
 - **grandMA2:** full-size, light, ultra-light, replay unit, fader wing, MA onPC command wing,

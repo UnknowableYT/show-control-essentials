@@ -6,7 +6,7 @@ tag, language entries and ConsoleModel.java (names and hitboxes). Needs Pillow a
 import json
 import os
 
-from lib import render
+from lib import MM, render
 from models import BUILDERS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -14,7 +14,7 @@ RES = os.path.join(ROOT, "src", "main", "resources")
 MOD = "showcontrolessentials"
 ASSETS, DATA = os.path.join(RES, "assets", MOD), os.path.join(RES, "data", MOD)
 JAVA = os.path.join(ROOT, "src", "main", "java", "dev", "showcontrolessentials", "block", "ConsoleModel.java")
-WIDE = 1000  # wider than one block: built as a left and a right half
+WIDE = MM  # wider than one block: built as a left and a right half
 
 
 def path(*p):
@@ -71,7 +71,7 @@ def shape_boxes(c):
     """Hitboxes in block units relative to the console centre, x mirrored like the model."""
     out = []
     for u0, u1, v0, v1, w0, w1 in c.boxes:
-        b = (-(u1 - c.W / 2) / 1000, v0 / 1000, (w0 - c.D / 2) / 1000, -(u0 - c.W / 2) / 1000, v1 / 1000, (w1 - c.D / 2) / 1000)
+        b = (-(u1 - c.W / 2) / MM, v0 / MM, (w0 - c.D / 2) / MM, -(u0 - c.W / 2) / MM, v1 / MM, (w1 - c.D / 2) / MM)
         out.append(tuple(round(x, 4) + 0.0 for x in b))
     return out
 
@@ -111,7 +111,7 @@ def main():
             DATA, "loot_tables", "blocks", c.id + ".json")
         dump({"type": "minecraft:stonecutting", "ingredient": {"item": "minecraft:iron_block"},
               "result": "%s:%s" % (MOD, c.id), "count": 1}, DATA, "recipes", c.id + ".json")
-        print("%-32s %5d quads  texture %s x%.2f  %.3f x %.3f m" % (c.id, quads, c.tex, c.tex_scale, c.W / 1000, c.D / 1000))
+        print("%-32s %5d quads  texture %s x%.2f  %.3f x %.3f blocks" % (c.id, quads, c.tex, c.tex_scale, c.W / MM, c.D / MM))
 
     with open(path(ASSETS, "models", "block", "console", "console.mtl"), "w", newline="\n") as o:
         o.write("# body follows the world light, glow (screens, LEDs) is always lit\n"

@@ -2,13 +2,17 @@
 
 Units are millimetres in "operator space":
   u = left -> right as the operator sees it, v = up, w = away from the operator.
-One metre is one block, so every console is life-size.
+SCALE sets how big a console is in the world; at 1, one metre is one block.
 """
 import math
 import random
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+# Consoles are drawn 1.5x real size so they sit in scale with RackWorks desks.
+SCALE = 1.5
+MM = 1000 / SCALE  # model mm per block
 
 SS = 4  # supersampling of baked panels
 
@@ -295,7 +299,7 @@ class Console:
         """Operator mm -> block units of a north-facing block."""
         u, v, w = p[0] - self.W / 2, p[1], p[2] - self.D / 2
         off = {"single": 0.5, "left": 0.0, "right": 1.0}[part]
-        return off - u / 1000, v / 1000, 0.5 + w / 1000
+        return off - u / MM, v / MM, 0.5 + w / MM
 
     def quads(self, part):
         for f in self.faces:
