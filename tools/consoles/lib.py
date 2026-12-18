@@ -2,13 +2,17 @@
 
 Units are millimetres in "operator space":
   u = left -> right as the operator sees it, v = up, w = away from the operator.
-One metre is one block, so every console is life-size.
+SCALE sets how big a console is in the world; at 1, one metre is one block.
 """
 import math
 import random
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+# Consoles are drawn 2.33x real size so they sit in scale with RackWorks desks.
+SCALE = 2.33  # grandMA3 full size is 3 blocks wide
+MM = 1000 / SCALE  # model mm per block
 
 SS = 4  # supersampling of baked panels
 
@@ -294,14 +298,22 @@ class Console:
     def block_coord(self, p, part):
         """Operator mm -> block units of a north-facing block."""
         u, v, w = p[0] - self.W / 2, p[1], p[2] - self.D / 2
-        off = {"single": 0.5, "left": 0.0, "right": 1.0}[part]
-        return off - u / 1000, v / 1000, 0.5 + w / 1000
+        off = 0.5 if part is None else 1 - self.parts / 2 + part  # part None: the whole console
+        return off - u / MM, v / MM, 0.5 + w / MM
+
+    @property
+    def parts(self):
+        """Blocks the console spans side by side."""
+        return max(1, math.ceil(self.W / MM - 1e-6))
 
     def quads(self, part):
         for f in self.faces:
             pts, uvs = f.pts, f.uvs
-            if part != "single":
-                pts, uvs = clip_poly(pts, uvs, 0, self.W / 2, part == "left")
+            if part is not None and self.parts > 1:
+                lo = self.W / 2 + (part - self.parts / 2) * MM
+                pts, uvs = clip_poly(pts, uvs, 0, lo, False)
+                if len(pts) >= 3:
+                    pts, uvs = clip_poly(pts, uvs, 0, lo + MM, True)
                 if len(pts) < 3 or np.linalg.norm(newell(pts)) < 1e-6:
                     continue
             t = f.tile
@@ -622,7 +634,7 @@ def render(con, size=(900, 600), yaw=25, pitch=30, bg=None, fill=0.94, ss=2, bac
     tex = np.asarray(con.atlas, float)
     y, p = math.radians(yaw + (180 if back else 0)), math.radians(pitch)
     # Model space: the front faces -z. The camera sits at -z looking +z, so screen x = -X.
-    quads = list(con.quads("single"))
+    quads = list(con.quads(None))
     R1 = np.array([[math.cos(y), 0, math.sin(y)], [0, 1, 0], [-math.sin(y), 0, math.cos(y)]])
     R2 = np.array([[1, 0, 0], [0, math.cos(p), math.sin(p)], [0, -math.sin(p), math.cos(p)]])
     R = R2 @ R1

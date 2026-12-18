@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "showcontrolessentials:block/console/grandma1_micro"
+    "facing=north,part=left": {
+      "model": "showcontrolessentials:block/console/grandma1_micro_left"
     },
-    "facing=east": {
-      "model": "showcontrolessentials:block/console/grandma1_micro",
+    "facing=north,part=right": {
+      "model": "showcontrolessentials:block/console/grandma1_micro_right"
+    },
+    "facing=east,part=left": {
+      "model": "showcontrolessentials:block/console/grandma1_micro_left",
       "y": 90
     },
-    "facing=south": {
-      "model": "showcontrolessentials:block/console/grandma1_micro",
+    "facing=east,part=right": {
+      "model": "showcontrolessentials:block/console/grandma1_micro_right",
+      "y": 90
+    },
+    "facing=south,part=left": {
+      "model": "showcontrolessentials:block/console/grandma1_micro_left",
       "y": 180
     },
-    "facing=west": {
-      "model": "showcontrolessentials:block/console/grandma1_micro",
+    "facing=south,part=right": {
+      "model": "showcontrolessentials:block/console/grandma1_micro_right",
+      "y": 180
+    },
+    "facing=west,part=left": {
+      "model": "showcontrolessentials:block/console/grandma1_micro_left",
+      "y": 270
+    },
+    "facing=west,part=right": {
+      "model": "showcontrolessentials:block/console/grandma1_micro_right",
       "y": 270
     }
   }

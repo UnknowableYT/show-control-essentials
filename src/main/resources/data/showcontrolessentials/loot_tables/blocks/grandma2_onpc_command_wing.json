@@ -12,6 +12,13 @@
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "showcontrolessentials:grandma2_onpc_command_wing",
+          "properties": {
+            "part": "left"
+          }
         }
       ]
     }

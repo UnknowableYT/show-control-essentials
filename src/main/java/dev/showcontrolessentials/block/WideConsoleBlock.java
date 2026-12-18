@@ -21,52 +21,70 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
-/** A console wider than one block. Left and right are as seen by the operator. */
+/** A console two blocks wide, built from parts. Left and right are as seen by the operator. */
 public class WideConsoleBlock extends ConsoleBlock {
-    public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
+    public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class, Part.LEFT, Part.RIGHT);
 
-    private final Map<Direction, VoxelShape> leftShapes;
-    private final Map<Direction, VoxelShape> rightShapes;
+    private final Map<Part, Map<Direction, VoxelShape>> partShapes = new EnumMap<>(Part.class);
 
     public WideConsoleBlock(ConsoleModel model) {
         super(model, properties().pushReaction(PushReaction.DESTROY));
-        // The operator's right is -x for a north-facing console, so the seam is at x=0 of the left half.
-        this.leftShapes = shapes(model, 0);
-        this.rightShapes = shapes(model, 1);
-        registerDefaultState(defaultBlockState().setValue(PART, Part.LEFT));
+        // A part's centre offset: the operator's right is -x for a north-facing console.
+        List<Part> parts = parts();
+        for (int i = 0; i < parts.size(); i++) {
+            partShapes.put(parts.get(i), shapes(model, 1 - parts.size() / 2.0 + i));
+        }
+        registerDefaultState(defaultBlockState().setValue(part(), Part.LEFT));
+    }
+
+    /** The part property; overridden by wider consoles. Called from the constructor, so it must not use fields. */
+    protected EnumProperty<Part> part() {
+        return PART;
+    }
+
+    private List<Part> parts() {
+        return List.copyOf(part().getPossibleValues());
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(PART);
+        builder.add(part());
     }
 
-    /** Direction from this half to the other one. */
-    private static Direction toOther(BlockState state) {
-        Direction right = state.getValue(FACING).getCounterClockWise();
-        return state.getValue(PART) == Part.LEFT ? right : right.getOpposite();
+    private int index(BlockState state) {
+        return parts().indexOf(state.getValue(part()));
     }
 
-    private boolean isOtherHalf(BlockState state, BlockState other) {
-        return other.is(this)
-                && other.getValue(FACING) == state.getValue(FACING)
-                && other.getValue(PART) != state.getValue(PART);
+    /** Position of part {@code i} of the console that {@code state} at {@code pos} belongs to. */
+    private BlockPos partPos(BlockState state, BlockPos pos, int i) {
+        return pos.relative(state.getValue(FACING).getCounterClockWise(), i - index(state));
+    }
+
+    private boolean isPart(BlockState state, BlockState other, int i) {
+        return other.is(this) && other.getValue(FACING) == state.getValue(FACING) && index(other) == i;
     }
 
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = super.getStateForPlacement(context);
-        for (Part part : Part.values()) {
-            BlockState candidate = state.setValue(PART, part);
-            BlockPos other = context.getClickedPos().relative(toOther(candidate));
-            Level level = context.getLevel();
-            if (level.getWorldBorder().isWithinBounds(other) && level.getBlockState(other).canBeReplaced(context)) {
-                return candidate;
+        Level level = context.getLevel();
+        search:
+        for (Part part : parts()) {
+            BlockState candidate = state.setValue(part(), part);
+            for (int i = 0; i < parts().size(); i++) {
+                BlockPos other = partPos(candidate, context.getClickedPos(), i);
+                if (i != index(candidate) && !(level.getWorldBorder().isWithinBounds(other)
+                        && level.getBlockState(other).canBeReplaced(context))) {
+                    continue search;
+                }
             }
+            return candidate;
         }
         return null;
     }
@@ -75,14 +93,21 @@ public class WideConsoleBlock extends ConsoleBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (!level.isClientSide) {
-            level.setBlock(pos.relative(toOther(state)), state.cycle(PART), Block.UPDATE_ALL);
+            for (int i = 0; i < parts().size(); i++) {
+                if (i != index(state)) {
+                    level.setBlock(partPos(state, pos, i), state.setValue(part(), parts().get(i)), Block.UPDATE_ALL);
+                }
+            }
         }
     }
 
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level,
                                   BlockPos pos, BlockPos neighborPos) {
-        if (direction == toOther(state) && !isOtherHalf(state, neighbor)) {
+        Direction right = state.getValue(FACING).getCounterClockWise();
+        int i = index(state);
+        if ((direction == right && i < parts().size() - 1 && !isPart(state, neighbor, i + 1))
+                || (direction == right.getOpposite() && i > 0 && !isPart(state, neighbor, i - 1))) {
             return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, direction, neighbor, level, pos, neighborPos);
@@ -90,11 +115,11 @@ public class WideConsoleBlock extends ConsoleBlock {
 
     @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        // In creative the left half must go first without dropping its item.
-        if (!level.isClientSide && player.isCreative() && state.getValue(PART) == Part.RIGHT) {
-            BlockPos otherPos = pos.relative(toOther(state));
+        // In creative the left part, which holds the drop, must go first without dropping its item.
+        if (!level.isClientSide && player.isCreative() && index(state) > 0) {
+            BlockPos otherPos = partPos(state, pos, 0);
             BlockState other = level.getBlockState(otherPos);
-            if (isOtherHalf(state, other)) {
+            if (isPart(state, other, 0)) {
                 level.setBlock(otherPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
                 level.levelEvent(player, 2001, otherPos, Block.getId(other));
             }
@@ -104,16 +129,21 @@ public class WideConsoleBlock extends ConsoleBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return (state.getValue(PART) == Part.LEFT ? leftShapes : rightShapes).get(state.getValue(FACING));
+        return partShapes.get(state.getValue(part())).get(state.getValue(FACING));
     }
 
     @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
-        return mirror == Mirror.NONE ? state : super.mirror(state, mirror).cycle(PART);
+        if (mirror == Mirror.NONE) {
+            return state;
+        }
+        List<Part> parts = parts();
+        return super.mirror(state, mirror).setValue(part(), parts.get(parts.size() - 1 - index(state)));
     }
 
     public enum Part implements StringRepresentable {
         LEFT("left"),
+        CENTER("center"),
         RIGHT("right");
 
         private final String name;
