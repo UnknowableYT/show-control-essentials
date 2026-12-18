@@ -106,9 +106,9 @@ signal of 1-15 is enough; the block does not need a full 15.
 
 ## Decorative consoles
 
-Non-working props at 1.5x real size, to match RackWorks desks, with glowing screens. They face you when placed.
-Full-size and light consoles and the compact XT (but not the grandMA ultra-light) are wider than a
-block and take up two; placing needs room for both halves.
+Non-working props at 2.33x real size, to match RackWorks desks, with glowing screens. They face you when placed.
+Most take up two blocks side by side, and full-size consoles three (grandMA3 full-size is 3 blocks wide); placing needs
+room for every part. Models are deeper than a block and reach into the block behind.
 
 - **grandMA:** full-size, light, ultra-light, micro, pico, replay unit
 - **grandMA2:** full-size, light, ultra-light, replay unit, fader wing, MA onPC command wing,

@@ -14,7 +14,7 @@ RES = os.path.join(ROOT, "src", "main", "resources")
 MOD = "showcontrolessentials"
 ASSETS, DATA = os.path.join(RES, "assets", MOD), os.path.join(RES, "data", MOD)
 JAVA = os.path.join(ROOT, "src", "main", "java", "dev", "showcontrolessentials", "block", "ConsoleModel.java")
-WIDE = MM  # wider than one block: built as a left and a right half
+NAMES = {2: ("left", "right"), 3: ("left", "center", "right")}  # parts as the operator sees them
 
 
 def path(*p):
@@ -44,7 +44,7 @@ def obj_json(cid, suffix):
 
 
 def item_json(c):
-    s = 0.62 if c.W > WIDE else 0.8
+    s = {1: 0.8, 2: 0.62, 3: 0.45}[c.parts]
     return {
         "parent": "forge:item/default",
         "gui_light": "front",
@@ -82,12 +82,12 @@ def main():
         c = build()
         c.finish()
         cons.append(c)
-        wide = c.W > WIDE
-        quads = c.write_obj(path(ASSETS, "models", "block", "console", c.id + ".obj"), "single", "console.mtl")
+        wide = c.parts > 1
+        quads = c.write_obj(path(ASSETS, "models", "block", "console", c.id + ".obj"), None, "console.mtl")
         dump(obj_json(c.id, ""), ASSETS, "models", "block", "console", c.id + ".json")
-        parts = ("left", "right") if wide else ()
-        for part in parts:
-            c.write_obj(path(ASSETS, "models", "block", "console", "%s_%s.obj" % (c.id, part)), part, "console.mtl")
+        parts = NAMES[c.parts] if wide else ()
+        for i, part in enumerate(parts):
+            c.write_obj(path(ASSETS, "models", "block", "console", "%s_%s.obj" % (c.id, part)), i, "console.mtl")
             dump(obj_json(c.id, "_" + part), ASSETS, "models", "block", "console", "%s_%s.json" % (c.id, part))
         c.atlas.save(path(ASSETS, "textures", "block", "console", c.id + ".png"), optimize=True)
         render(c, (128, 128), yaw=28, pitch=34, fill=.98, ss=4).save(
@@ -103,7 +103,7 @@ def main():
         dump(item_json(c), ASSETS, "models", "item", c.id + ".json")
 
         conditions = [{"condition": "minecraft:survives_explosion"}]
-        if wide:  # only one half drops the item
+        if wide:  # only the left part drops the item
             conditions.append({"condition": "minecraft:block_state_property", "block": "%s:%s" % (MOD, c.id),
                                "properties": {"part": "left"}})
         dump({"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
@@ -144,7 +144,7 @@ def main():
     rows = []
     for c in cons:
         boxes = ",\n".join("            {%s}" % ", ".join("%s" % x for x in b) for b in shape_boxes(c))
-        rows.append('    %s("%s", %s, new double[][] {\n%s\n    })' % (c.id.upper(), c.id, "true" if c.W > WIDE else "false", boxes))
+        rows.append('    %s("%s", %s, new double[][] {\n%s\n    })' % (c.id.upper(), c.id, c.parts, boxes))
     with open(path(JAVA), "w", newline="\n") as o:
         o.write("""package dev.showcontrolessentials.block;
 
@@ -158,12 +158,12 @@ public enum ConsoleModel {
 %s;
 
     private final String id;
-    private final boolean wide;
+    private final int parts;
     private final double[][] boxes;
 
-    ConsoleModel(String id, boolean wide, double[][] boxes) {
+    ConsoleModel(String id, int parts, double[][] boxes) {
         this.id = id;
-        this.wide = wide;
+        this.parts = parts;
         this.boxes = boxes;
     }
 
@@ -171,9 +171,9 @@ public enum ConsoleModel {
         return id;
     }
 
-    /** True when the console is wider than one block and is built from two halves. */
-    public boolean wide() {
-        return wide;
+    /** How many blocks wide the console is (1, 2 or 3); wider ones are built from that many parts. */
+    public int parts() {
+        return parts;
     }
 
     double[][] boxes() {

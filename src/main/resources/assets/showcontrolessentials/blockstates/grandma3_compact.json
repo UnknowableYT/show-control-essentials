@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "showcontrolessentials:block/console/grandma3_compact"
+    "facing=north,part=left": {
+      "model": "showcontrolessentials:block/console/grandma3_compact_left"
     },
-    "facing=east": {
-      "model": "showcontrolessentials:block/console/grandma3_compact",
+    "facing=north,part=right": {
+      "model": "showcontrolessentials:block/console/grandma3_compact_right"
+    },
+    "facing=east,part=left": {
+      "model": "showcontrolessentials:block/console/grandma3_compact_left",
       "y": 90
     },
-    "facing=south": {
-      "model": "showcontrolessentials:block/console/grandma3_compact",
+    "facing=east,part=right": {
+      "model": "showcontrolessentials:block/console/grandma3_compact_right",
+      "y": 90
+    },
+    "facing=south,part=left": {
+      "model": "showcontrolessentials:block/console/grandma3_compact_left",
       "y": 180
     },
-    "facing=west": {
-      "model": "showcontrolessentials:block/console/grandma3_compact",
+    "facing=south,part=right": {
+      "model": "showcontrolessentials:block/console/grandma3_compact_right",
+      "y": 180
+    },
+    "facing=west,part=left": {
+      "model": "showcontrolessentials:block/console/grandma3_compact_left",
+      "y": 270
+    },
+    "facing=west,part=right": {
+      "model": "showcontrolessentials:block/console/grandma3_compact_right",
       "y": 270
     }
   }

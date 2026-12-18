@@ -23,7 +23,7 @@ def main():
                                  ((1000, 500, 500, 500), dict(yaw=20, pitch=15, back=True))):
             r = render(c, (w, h), ss=2 if w > 600 else 1, **kw)
             im.paste(r, (x, y), r)
-        n = sum(1 for _ in c.quads("single"))
+        n = sum(1 for _ in c.quads(None))
         ImageDraw.Draw(im).text((12, 10), "%s  %d quads, texture scale %.2f" % (c.id, n, c.tex_scale), font=font(22), fill=(0, 0, 0))
         im.save(os.path.join(out, c.id + ".png"))
         print(c.id, n, "quads", "tex %.2f" % c.tex_scale, "%.1fs" % (time.time() - t), flush=True)

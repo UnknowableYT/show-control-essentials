@@ -4,6 +4,7 @@ import dev.showcontrolessentials.MidiInterfaceMod;
 import dev.showcontrolessentials.block.ConsoleBlock;
 import dev.showcontrolessentials.block.ConsoleModel;
 import dev.showcontrolessentials.block.MidiInterfaceBlock;
+import dev.showcontrolessentials.block.TripleConsoleBlock;
 import dev.showcontrolessentials.block.WideConsoleBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -43,7 +44,11 @@ public final class ModBlocks {
         Map<ConsoleModel, RegistryObject<Item>> items = new EnumMap<>(ConsoleModel.class);
         for (ConsoleModel model : ConsoleModel.values()) {
             RegistryObject<Block> block = BLOCKS.register(model.id(),
-                    () -> model.wide() ? new WideConsoleBlock(model) : new ConsoleBlock(model));
+                    () -> switch (model.parts()) {
+                        case 1 -> new ConsoleBlock(model);
+                        case 2 -> new WideConsoleBlock(model);
+                        default -> new TripleConsoleBlock(model);
+                    });
             items.put(model, ITEMS.register(model.id(), () -> new BlockItem(block.get(), new Item.Properties())));
         }
         return Collections.unmodifiableMap(items);

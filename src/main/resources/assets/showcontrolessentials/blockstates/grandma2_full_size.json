@@ -3,11 +3,18 @@
     "facing=north,part=left": {
       "model": "showcontrolessentials:block/console/grandma2_full_size_left"
     },
+    "facing=north,part=center": {
+      "model": "showcontrolessentials:block/console/grandma2_full_size_center"
+    },
     "facing=north,part=right": {
       "model": "showcontrolessentials:block/console/grandma2_full_size_right"
     },
     "facing=east,part=left": {
       "model": "showcontrolessentials:block/console/grandma2_full_size_left",
+      "y": 90
+    },
+    "facing=east,part=center": {
+      "model": "showcontrolessentials:block/console/grandma2_full_size_center",
       "y": 90
     },
     "facing=east,part=right": {
@@ -18,12 +25,20 @@
       "model": "showcontrolessentials:block/console/grandma2_full_size_left",
       "y": 180
     },
+    "facing=south,part=center": {
+      "model": "showcontrolessentials:block/console/grandma2_full_size_center",
+      "y": 180
+    },
     "facing=south,part=right": {
       "model": "showcontrolessentials:block/console/grandma2_full_size_right",
       "y": 180
     },
     "facing=west,part=left": {
       "model": "showcontrolessentials:block/console/grandma2_full_size_left",
+      "y": 270
+    },
+    "facing=west,part=center": {
+      "model": "showcontrolessentials:block/console/grandma2_full_size_center",
       "y": 270
     },
     "facing=west,part=right": {
