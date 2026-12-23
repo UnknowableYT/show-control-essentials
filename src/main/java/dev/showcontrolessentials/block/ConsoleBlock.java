@@ -20,6 +20,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
 /** A decorative, non-functional lighting console. Its operator side faces the player who places it. */
@@ -34,7 +35,7 @@ public class ConsoleBlock extends Block {
 
     protected ConsoleBlock(ConsoleModel model, Properties properties) {
         super(properties);
-        this.shapes = shapes(model, 0.5);
+        this.shapes = shapes(List.<double[][]>of(model.boxes()), 0.5);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -47,35 +48,49 @@ public class ConsoleBlock extends Block {
     }
 
     /**
-     * Hitboxes for each facing, cut to this block.
+     * Hitboxes for each facing, cut to this block. Only an open drawer may reach past its front.
      *
      * @param centerX where the middle of the console lies along x for the north-facing block
      */
-    protected static Map<Direction, VoxelShape> shapes(ConsoleModel model, double centerX) {
+    protected static Map<Direction, VoxelShape> shapes(List<double[][]> boxes, double centerX) {
+        return shapes(boxes, List.of(), centerX);
+    }
+
+    protected static Map<Direction, VoxelShape> shapes(List<double[][]> boxes, List<double[][]> openDrawers, double centerX) {
         Map<Direction, VoxelShape> result = new EnumMap<>(Direction.class);
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             VoxelShape shape = Shapes.empty();
-            for (double[] b : model.boxes()) {
-                double x0 = clamp(b[0] + centerX);
-                double y0 = clamp(b[1]);
-                double z0 = clamp(b[2] + 0.5);
-                double x1 = clamp(b[3] + centerX);
-                double y1 = clamp(b[4]);
-                double z1 = clamp(b[5] + 0.5);
-                if (x1 - x0 < 1.0E-3 || y1 - y0 < 1.0E-3 || z1 - z0 < 1.0E-3) {
-                    continue;
-                }
-                VoxelShape box = switch (facing) {
-                    case EAST -> Shapes.box(1 - z1, y0, x0, 1 - z0, y1, x1);
-                    case SOUTH -> Shapes.box(1 - x1, y0, 1 - z1, 1 - x0, y1, 1 - z0);
-                    case WEST -> Shapes.box(z0, y0, 1 - x1, z1, y1, 1 - x0);
-                    default -> Shapes.box(x0, y0, z0, x1, y1, z1);
-                };
-                shape = Shapes.joinUnoptimized(shape, box, BooleanOp.OR);
+            for (double[][] group : boxes) {
+                shape = add(shape, group, facing, centerX, 0);
+            }
+            for (double[][] group : openDrawers) {
+                shape = add(shape, group, facing, centerX, -1);
             }
             result.put(facing, shape.optimize());
         }
         return result;
+    }
+
+    private static VoxelShape add(VoxelShape shape, double[][] boxes, Direction facing, double centerX, double front) {
+        for (double[] b : boxes) {
+            double x0 = clamp(b[0] + centerX);
+            double y0 = clamp(b[1]);
+            double z0 = Math.max(front, Math.min(1, b[2] + 0.5));
+            double x1 = clamp(b[3] + centerX);
+            double y1 = clamp(b[4]);
+            double z1 = Math.max(front, Math.min(1, b[5] + 0.5));
+            if (x1 - x0 < 1.0E-3 || y1 - y0 < 1.0E-3 || z1 - z0 < 1.0E-3) {
+                continue;
+            }
+            VoxelShape box = switch (facing) {
+                case EAST -> Shapes.create(1 - z1, y0, x0, 1 - z0, y1, x1);
+                case SOUTH -> Shapes.create(1 - x1, y0, 1 - z1, 1 - x0, y1, 1 - z0);
+                case WEST -> Shapes.create(z0, y0, 1 - x1, z1, y1, 1 - x0);
+                default -> Shapes.create(x0, y0, z0, x1, y1, z1);
+            };
+            shape = Shapes.joinUnoptimized(shape, box, BooleanOp.OR);
+        }
+        return shape;
     }
 
     private static double clamp(double value) {

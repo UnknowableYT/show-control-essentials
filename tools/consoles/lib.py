@@ -35,10 +35,10 @@ class Tile:
 
 
 class Face:
-    __slots__ = ("pts", "uvs", "tile", "glow")
+    __slots__ = ("pts", "uvs", "tile", "glow", "layer")
 
-    def __init__(self, pts, uvs, tile, glow=False):
-        self.pts, self.uvs, self.tile, self.glow = pts, uvs, tile, glow
+    def __init__(self, pts, uvs, tile, glow=False, layer=None):
+        self.pts, self.uvs, self.tile, self.glow, self.layer = pts, uvs, tile, glow, layer
 
 
 def newell(pts):
@@ -70,9 +70,17 @@ class Console:
     def __init__(self, cid, name, width, depth, density=1.6, tex=(1024, 512), seed=1):
         self.id, self.name, self.W, self.D = cid, name, width, depth
         self.density, self.tex = density, tex
-        self.faces, self.tiles, self.boxes, self.panels = [], [], [], []
+        self.faces, self.tiles, self.panels = [], [], []
+        self.layer = None  # None: fixed parts; (drawer index, open?): only drawn in that state
+        self.layer_boxes = {}
+        self.drawers = []  # (u0, u1) of every pull-out drawer, left to right
         self.sw, self.rng = {}, random.Random(seed)
         self.keycache = {}
+
+    @property
+    def boxes(self):
+        """Hitboxes of the layer being built."""
+        return self.layer_boxes.setdefault(self.layer, [])
 
     # ---- tiles -------------------------------------------------------------------------
     def tile(self, img, pad=2):
@@ -95,7 +103,7 @@ class Console:
         # Operator space is left-handed (u right, v up, w away), and export mirrors u.
         if np.dot(newell(pts), normal) > 0:
             pts, uvs = pts[::-1], list(uvs)[::-1]
-        self.faces.append(Face(pts, list(uvs), tile, glow))
+        self.faces.append(Face(pts, list(uvs), tile, glow, self.layer))
 
     def hull(self, pts_bottom, pts_top, side_tile, top_tile=None, top_uv=None, glow=False, bottom=None,
              side_glow=False):
@@ -306,8 +314,18 @@ class Console:
         """Blocks the console spans side by side."""
         return max(1, math.ceil(self.W / MM - 1e-6))
 
-    def quads(self, part):
+    def closed(self):
+        """Layers of the console with every drawer shut."""
+        return [None] + [(i, False) for i in range(len(self.drawers))]
+
+    def opened(self):
+        return [None] + [(i, True) for i in range(len(self.drawers))]
+
+    def quads(self, part, layers=None):
+        layers = layers or self.closed()
         for f in self.faces:
+            if f.layer not in layers:
+                continue
             pts, uvs = f.pts, f.uvs
             if part is not None and self.parts > 1:
                 lo = self.W / 2 + (part - self.parts / 2) * MM
@@ -329,13 +347,13 @@ class Console:
                     yield [B[x] for x in k], [U[x] for x in k], f.glow
                     i += 2
 
-    def write_obj(self, path, part, mtl):
+    def write_obj(self, path, part, mtl, layers=None):
         vs, vts, vns, groups = {}, {}, {}, {False: [], True: []}
 
         def idx(d, k):
             return d.setdefault(k, len(d) + 1)
 
-        for B, U, glow in self.quads(part):
+        for B, U, glow in self.quads(part, layers):
             n = newell([np.array(b) for b in B])
             length = np.linalg.norm(n)
             if length < 1e-12:
@@ -513,42 +531,81 @@ class Panel:
         U = [(0.5 + math.cos(t) * 0.5, 0.5 - math.sin(t) * 0.5) for t in an] if uv else None
         self.c.hull(B, T, side, top, U, glow, side_glow=side_glow)
 
-    def knobtile(self, r, color, dimple, dot):
-        key = ("knob", round(r), color, dimple, dot)
+    def knobtile(self, r, color, dimple):
+        """Top of a grandMA / grandMA2 encoder: flat, thin bright rim, round finger dip near the edge."""
+        key = ("knob", round(r), color, dimple)
         if key not in self.c.keycache:
-            n = max(8, round(2 * r / 1.1))
+            n = max(12, round(2 * r / .85))
             s = 6
             N = n * s
             im = Image.new("RGB", (N, N), color)
             d = ImageDraw.Draw(im)
-            d.ellipse((0, 0, N - 1, N - 1), fill=mul(color, 1.25))
-            d.ellipse((N * .07, N * .07, N * .93, N * .93), fill=mul(color, 1.0))
+            d.ellipse((0, 0, N - 1, N - 1), fill=mul(color, 1.3))
+            d.ellipse((N * .035, N * .035, N * .965, N * .965), fill=color)
             if dimple:
-                x, y, q = N * 0.66, N * 0.3, N * 0.15
-                d.ellipse((x - q, y - q, x + q, y + q), fill=mul(color, 0.55))
-                d.ellipse((x - q * .75, y - q * .5, x + q * .9, y + q), fill=mul(color, 0.85))
-            if dot:
-                d.rectangle((N * .46, N * .04, N * .54, N * .3), fill=dot)
+                x, y, q = N * (.5 + dimple[0] * .5), N * (.5 - dimple[1] * .5), N * .17
+                d.ellipse((x - q * 1.1, y - q * 1.1, x + q * 1.1, y + q * 1.1), fill=mul(color, 1.18))
+                # A concave bowl: dark at the upper lip, lighter where the light reaches its lower side.
+                for i in range(12):
+                    t = i / 12
+                    e = q * (1 - t)
+                    d.ellipse((x - e, y - e + q * t * .5, x + e, y + e + q * t * .5), fill=mul(color, .42 + .5 * t))
             self.c.keycache[key] = self.c.tile(im.resize((n, n), Image.LANCZOS), 1)
         return self.c.keycache[key]
 
-    def knob(self, a, b, r, H=18, color=(60, 60, 62), dimple=True, dot=None, sides=20):
-        self.circle(a, b - r * 0.12, r * 1.14, 170, d=self.sd)
-        side = self.c.swatch(mul(color, 0.85))
-        self.disc(a, b, r, 0, H * 0.86, r * 0.95, side, None, sides)
-        self.disc(a, b, r * 0.95, H * 0.86, H, r * 0.84, self.c.swatch(mul(color, 1.2)),
-                  self.knobtile(r, color, dimple, dot), sides)
+    def knob(self, a, b, r, H=15, color=(60, 60, 62), dimple=(-.2, .5), sides=24):
+        """Single encoder: a wide disc on a narrower dark foot, chamfered at the top."""
+        self.circle(a, b - r * .1, r * 1.12, 185, d=self.sd)
+        foot = self.c.swatch(mul(color, .35))
+        side, low = self.c.swatch(mul(color, .8)), self.c.swatch(mul(color, .55))
+        self.disc(a, b, r * .84, 0, H * .2, r * .84, foot, None, sides)
+        self.disc(a, b, r * .84, H * .2, H * .36, r, low, None, sides)
+        self.disc(a, b, r, H * .36, H * .86, r, side, None, sides)
+        self.disc(a, b, r, H * .86, H, r * .93, self.c.swatch(mul(color, 1.25)), self.knobtile(r, color, dimple), sides)
 
-    def dual_encoder(self, a, b, r, color=(44, 44, 47), ring=None):
-        """grandMA3 dual encoder: wide outer ring with a smaller inner knob."""
-        self.circle(a, b - 1.5, r * 1.12, 180, d=self.sd)
-        g = self.c.swatch(ring or (70, 70, 74))
-        self.disc(a, b, r * 1.03, 0, 2.5, r * 1.03, g, g, 24, uv=False, glow=bool(ring), side_glow=bool(ring))
-        self.disc(a, b, r * .97, 2.5, 13, r * .9, self.c.swatch(mul(color, 0.8)),
-                  self.c.swatch(mul(color, 1.15)), 24, uv=False)
-        self.disc(a, b, r * .68, 13, 14.2, r * .68, self.c.swatch((14, 14, 15)), self.c.swatch((14, 14, 15)), 20, uv=False)
-        self.disc(a, b, r * .6, 14.2, 23, r * .55, self.c.swatch(mul(color, 0.9)),
-                  self.knobtile(r * .55, mul(color, 1.2), False, None), 20)
+    def dualtile(self, r, color, inner):
+        """Tops of the grandMA3 dual encoder: the outer ring's shallow dish, or the inner knob's."""
+        key = ("dual", round(r), color, inner)
+        if key not in self.c.keycache:
+            n = max(12, round(2 * r / .85))
+            s = 6
+            N = n * s
+            im = Image.new("RGB", (N, N), color)
+            d = ImageDraw.Draw(im)
+            el = lambda q, f: d.ellipse((N * (.5 - q), N * (.5 - q), N * (.5 + q) - 1, N * (.5 + q) - 1), fill=mul(color, f))
+            if inner:
+                el(.5, 1.55)
+                el(.46, 1.2)
+                el(.40, .62)
+                for i in range(8):
+                    el(.385 - i * .02, .72 + i * .035)
+            else:
+                el(.5, 1.5)
+                el(.475, 1.0)
+                for i in range(8):
+                    el(.46 - i * .012, 1.0 - i * .05)
+                el(.355, .3)
+            self.c.keycache[key] = self.c.tile(im.resize((n, n), Image.LANCZOS), 1)
+        return self.c.keycache[key]
+
+    def dual_encoder(self, a, b, r=30, color=(40, 40, 43), ring=(255, 226, 190), key=True):
+        """grandMA3 dual encoder: wide flat outer ring over a lit collar, low dished knob in the middle.
+
+        The dual-encoder key sits at the lower left of each one.
+        """
+        sw = self.c.swatch
+        self.circle(a, b - 2, r * 1.06, 190, d=self.sd)
+        self.disc(a, b, r * .97, 0, 1.6, r * .97, sw((16, 16, 17)), sw((16, 16, 17)), 28, uv=False)
+        self.disc(a, b, r * .95, 1.6, 3.2, r * .95, sw(ring), sw(ring), 28, uv=False, glow=True, side_glow=True)
+        self.disc(a, b, r * .86, 3.2, 5.2, r, sw(mul(color, .45)), None, 28)
+        self.disc(a, b, r, 5.2, 9, r, sw(mul(color, .95)), None, 28)
+        self.disc(a, b, r, 9, 10.6, r * .95, sw(mul(color, 1.6)), self.dualtile(r, color, False), 28)
+        self.disc(a, b, r * .64, 10.6, 14, r * .64, sw(mul(color, .8)), None, 24)
+        self.disc(a, b, r * .64, 14, 15, r * .6, sw(mul(color, 1.6)), self.dualtile(r * .6, color, True), 24)
+        if key:
+            x, y = a - r * .93, b - r * .87
+            self.circle(x, y, 5.4, 150, d=self.sd)
+            self.disc(x, y, 4.2, 0, 3.6, 3.7, sw((26, 26, 28)), sw((54, 54, 58)), 12, uv=False)
 
     def mini_encoder(self, a, b, led=(255, 255, 255), r=4.6, color=(48, 48, 51)):
         self.circle(a, b, r * 1.25, 140, d=self.sd)
@@ -628,13 +685,13 @@ class Panel:
 
 
 # ---- preview renderer ------------------------------------------------------------------
-def render(con, size=(900, 600), yaw=25, pitch=30, bg=None, fill=0.94, ss=2, back=False, night=False):
+def render(con, size=(900, 600), yaw=25, pitch=30, bg=None, fill=0.94, ss=2, back=False, night=False, layers=None):
     """Orthographic render with Minecraft's per-direction shading and back-face culling."""
     W, H = size[0] * ss, size[1] * ss
     tex = np.asarray(con.atlas, float)
     y, p = math.radians(yaw + (180 if back else 0)), math.radians(pitch)
     # Model space: the front faces -z. The camera sits at -z looking +z, so screen x = -X.
-    quads = list(con.quads(None))
+    quads = list(con.quads(None, layers))
     R1 = np.array([[math.cos(y), 0, math.sin(y)], [0, 1, 0], [-math.sin(y), 0, math.cos(y)]])
     R2 = np.array([[1, 0, 0], [0, math.cos(p), math.sin(p)], [0, -math.sin(p), math.cos(p)]])
     R = R2 @ R1

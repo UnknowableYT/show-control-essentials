@@ -11,7 +11,7 @@ G1_PRINT = (205, 210, 212)
 YELLOW = dict(w=20, h=16, color=(248, 178, 22), legend=None, H=6)
 RED = dict(w=13, h=11, color=(225, 45, 45), legend=(255, 220, 220), H=5)
 F1 = dict(cap=(13, 20), color=(150, 153, 155), mark=(250, 250, 250), scale=(190, 195, 197))
-K1 = dict(H=20, color=(150, 153, 156), dimple=True)
+K1 = dict(H=18, color=(150, 153, 156), dimple=(.42, .36))
 
 
 def badge(p, a, b, s=1.0, sub="grandMA"):
@@ -312,7 +312,7 @@ def grandma1_replay():
 G2 = (52, 53, 57)
 G2_KEY = dict(w=17, h=15, color=(62, 63, 67), legend=(226, 200, 150), H=6)
 F2 = dict(cap=(15, 25), color=(62, 63, 67), mark=(245, 150, 40))
-K2 = dict(H=20, color=(64, 65, 69), dimple=True)
+K2 = dict(H=15, color=(60, 61, 65), dimple=(-.2, .46))
 OR = (255, 130, 20)
 
 
@@ -331,10 +331,10 @@ def ma2_execs(p, X, Y, knob=True):
                     led = (255, 50, 30) if y == 286 else (60, 220, 60)
                 p.key(X(x), Y(y), led=led, **G2_KEY)
     if knob:
-        p.knob(X(321), Y(188), 19, **K2)
+        p.knob(X(321), Y(188), 19.8, **K2)
 
 
-def ma2_command(p, X, Y):
+def ma2_command(p, X, Y, wheel=True):
     k = G2_KEY
     for y in (222, 233, 247, 258, 274, 285):
         p.key(X(321), Y(y), **k)
@@ -343,7 +343,7 @@ def ma2_command(p, X, Y):
     for y in (281, 292, 303):
         p.key(X(345), Y(y), 34, 16, k["color"], k["legend"], 6)
     for x in (378, 407, 436, 465):
-        p.knob(X(x), Y(188), 19, **K2)
+        p.knob(X(x), Y(188), 19.8, **K2)
     p.screen(X(367), Y(270), 194, 114, art.ma2_color, 4, 1.1)
     for g in (370, 429):
         for i in range(5):
@@ -351,7 +351,7 @@ def ma2_command(p, X, Y):
                 p.key(X(g + i * 11), Y(y), led=(255, 140, 30) if (i + y) % 3 == 0 else None, **k)
     for y in (187.5, 223, 235, 258, 270, 286, 302):
         p.key(X(493), Y(y), **k)
-    p.knob(X(517), Y(188), 19, **K2)
+    p.knob(X(517), Y(188), 19.8, **K2)
     for x in (541, 556, 571, 586, 601, 630):
         p.key(X(x), Y(187.5), **k)
     for gx, n in ((515, 3), (552, 3)):
@@ -370,7 +370,8 @@ def ma2_command(p, X, Y):
     for x, y in ((600, 291), (589, 291), (611, 291), (600, 280.5), (600, 301.5), (589, 259), (600, 259), (611, 259)):
         p.key(X(x), Y(y), **k)
     p.fader(X(630), Y(252), 64, .85, **F2)
-    p.wheel(X(630), Y(291), 20, 60, (38, 38, 41), 15)
+    if wheel:
+        p.wheel(X(630), Y(291), 20, 60, (38, 38, 41), 15)
 
 
 def qwerty(p, a0, b0, w, h, color=(44, 45, 48), legend=(235, 170, 90)):
@@ -397,21 +398,71 @@ def qwerty(p, a0, b0, w, h, color=(44, 45, 48), legend=(235, 170, 90)):
             p.key(a0 + w * .81 + (i + .5) * w * .19 / num, b, w * .19 / num - 1.6, ph - 1.8, color, legend, 4)
 
 
-def ma2_console(cid, name, W, full, drawers, lamps, seed):
-    """Full-size, light and ultra-light share their control section."""
+def rest_logo(c, u, w, v, slope, color):
+    """MA badge pressed into an arm rest, on the sloped top at (w, v)."""
+    p = c.panel(u, u + 40, (w, v + .9), (w + 15, v + .9 + 15 * slope), color, noise=1, edge=False, density=.8)
+    for i, ch in enumerate("MA"):
+        p.rect(1 + i * 19.5, 1, 18, p.L - 2, mul(color, .72), 1)
+        p.text(10 + i * 19.5, p.L / 2, ch, 10, mul(color, 1.5))
+
+
+# The part of a grandMA2 in front of the controls, seen from the side: (w, v).
+MA2_REST = [(110, 57), (8, 57), (0, 64), (0, 86), (6, 98), (20, 107), (110, 119)]
+MA2_REST_COL = [mul(G2, f) for f in (.5, .75, .95, 1.1, 1.2, 1.3, .7)]
+
+
+def ma2_drawer(c, u0, u1, keyboard):
+    """Arm rest that slides out over a tray: either a keyboard or an empty storage bay."""
+    i, slide = len(c.drawers), 118
+    c.drawers.append((u0, u1))
+    slope, top = 12 / 90, mul(G2, 1.3)
+    for opened in (False, True):
+        c.layer = (i, opened)
+        s = slide if opened else 0
+        c.extrude([(w - s, v) for w, v in MA2_REST], u0, u1, MA2_REST_COL, steps=3)
+        rest_logo(c, u1 - 62, 36 - s, 107 + 16 * slope, slope, top)
+        if not opened:
+            continue
+        rail = (92, 94, 99)
+        c.box(u0, u1, 59, 88, -8, 110, mul(G2, .55), shape=True)
+        for a, b in ((u0, u0 + 20), (u1 - 20, u1)):
+            c.box(a, b, 88, 108, -8, 110, mul(G2, .8), shape=True)
+            c.box(a + 6, b - 6, 108, 108.8, -8, 110, rail)
+        a, b = u0 + 20, u1 - 20
+        t = c.panel(a, b, (-7, 89), (109, 103), (16, 17, 19) if keyboard else (74, 76, 80), edge=False)
+        c.box(a, b, 88, 102.5, 108.5, 110, mul(G2, .6))
+        if keyboard:
+            qwerty(t, 3, 13, t.W - 6, t.L - 16)
+        else:  # smooth tray with its finger slot
+            t.rect(0, 0, t.W, 19, (30, 31, 33))
+            t.rect(t.W * .36, 11, 74, 5, (128, 130, 134), 1)
+            t.rect(0, t.L - 26, t.W, 26, (52, 54, 57))
+    c.layer = None
+
+
+def ma2_console(cid, name, W, model, lamps, seed):
+    """Full-size, light and ultra-light share their control section and chassis.
+
+    Side view, after the manufacturer's photo: a sloped 50 mm slab carries the controls and stands
+    clear of the table in front; a narrower chassis is set back underneath it.
+    """
+    full, ultra = model == "full", model == "ultra"
     off = W - 935
-    bay = 106 if drawers else 0
-    w_desk, desk = 110 + bay, 252
-    D = w_desk + desk + 190
+    w_desk, desk = 110, 252
+    D = 652
     c = Console(cid, name, W, D, 1.7 if full else 1.45, seed=seed)
-    v0, v1 = 82, 118
+    v0, v1 = 118, 156
     w1 = w_desk + math.sqrt(desk ** 2 - (v1 - v0) ** 2)
-    rear_w = D - 34
-    body = [(110, 26), (rear_w - 20, 26), (rear_w, 60), (rear_w, 132), (w1, v1), (110, v0 - bay * .12 - 1)]
-    c.extrude(body, 0, W, mul(G2, .85), skip=(3, 4) if not drawers else (4,), steps=5)
-    c.feet(60, W - 60, 170, rear_w - 50, 27)
-    if not drawers:
-        c.extrude([(w1, 60), (rear_w, 60), (rear_w, 132), (w1, v1)], 0, W, mul(G2, .85), shape=False, caps=False)
+    rear_w, ins = D - 38, 34
+    # The slab, then the chassis with its feet and carry handles.
+    c.extrude([(w_desk, 62), (w1, 104), (w1, v1), (w_desk, v0)], 0, W, mul(G2, .85), skip=(2,), steps=5)
+    c.extrude([(104, 12), (rear_w, 12), (rear_w, 150), (w1 - 4, 150), (94, 64)], ins, W - ins, mul(G2, .7), steps=5)
+    c.feet(ins + 50, W - ins - 50, 150, rear_w - 50, 13)
+    for u in (ins, W - ins - 22):
+        grip = (26, 26, 28)
+        c.extrude([(rear_w, 128), (rear_w, 146), (rear_w + 28, 140), (rear_w + 38, 126)], u, u + 22, grip, shape=False)
+        c.extrude([(rear_w, 22), (rear_w, 40), (rear_w + 38, 58), (rear_w + 28, 34)], u, u + 22, grip, shape=False)
+        c.box(u, u + 22, 50, 130, rear_w + 24, rear_w + 38, grip, shape=True)
     p = c.panel(0, W, (w_desk, v0), (w1, v1), G2)
     Y = lambda y: (315 - y) * 1.774
     X = lambda x: off + (x - 120) * 1.774
@@ -419,30 +470,23 @@ def ma2_console(cid, name, W, full, drawers, lamps, seed):
         ma2_execs(p, lambda x: (x - 120) * 1.774 - 4, Y)
         p.line([(off + 8, 6), (off + 8, desk - 6)], (24, 24, 26), 1.5)
     ma2_execs(p, X, Y)
-    ma2_command(p, X, Y)
-    # Arm rests, keyboard drawer and trackball module.
+    ma2_command(p, X, Y, wheel=not ultra)
+    # Arm rests or drawers, and the trackball at the right.
     right = W - 104
-    rest = [(0, 34), (0, 50), (14, 64), (46, 74), (108, 79), (108, 34)]
-    cols = [mul(G2, 1.05), mul(G2, 1.1), mul(G2, 1.25), mul(G2, 1.35), mul(G2, .7), mul(G2, .6)]
     split = X(355)
-    edges = ([(3, 345), (351, split - 2)] if full else [(3, split - 2)]) + [(split + 2, right - 3)]
-    for u0, u1 in edges:
-        c.extrude(rest, u0, u1, cols, steps=3)
-    if drawers:
-        b = c.panel(0, W, (110, v0 - bay * .12), (w_desk, v0), mul(G2, .7))
-        if full:
-            b.pad([(6, 4), (split - 6, 4), (split - 6, bay - 4), (6, bay - 4)], 5, mul(G2, 1.1))
-        else:
-            b.rect(44, 10, split - 88, bay - 22, (16, 17, 19), 2, outline=(90, 92, 96), lw=1)
-            b.rect(split * .43, 12, 76, 4, (120, 122, 126), 1)
-        b.rect(split + 4, 3, right - split - 8, bay - 6, (14, 14, 16), 2)
-        qwerty(b, split + 28, 6, right - split - 56, bay - 12)
-    tb0, tb1 = (112, w_desk - 1) if drawers else (8, 109)
-    h0 = 70 if drawers else 62
-    c.extrude([(tb0, 30), (tb0, h0), (tb1, v0 + 3), (tb1, 30)], right, W, mul(G2, 1.05), skip=(1,), steps=2)
-    t = c.panel(right, W, (tb0, h0), (tb1, v0 + 3), mul(G2, 1.02))
-    t.keys(22, t.L - 12, 4, 1, 20, 1, **G2_KEY)
-    t.ball(52, t.L * .42, 24, OR)
+    if ultra:  # one fixed rest right across the front
+        c.extrude(MA2_REST, 0, right, MA2_REST_COL, steps=3)
+        for u in (24, right - 62):
+            rest_logo(c, u, 36, 107 + 16 * 12 / 90, 12 / 90, mul(G2, 1.3))
+    else:
+        for u0, u1 in ([(2, 351), (354, split - 1.5)] if full else [(2, split - 1.5)]):
+            ma2_drawer(c, u0, u1, False)
+        ma2_drawer(c, split + 1.5, right - 3, True)
+    c.extrude(MA2_REST, right, W, MA2_REST_COL, skip=(5,), steps=3)
+    t = c.panel(right, W, (20, 107), (110, 119), mul(G2, 1.3), edge=False)
+    t.rect(8, 3, 88, t.L - 6, mul(G2, .8), 14)
+    t.keys(22, t.L - 13, 4, 1, 20, 1, **dict(G2_KEY, h=13))
+    t.ball(52, 37, 23, OR)
     # Monitor wing.
     ang, L = math.radians(48), 252
     bw, bv = w1 - 2, v1 + 4
@@ -450,11 +494,15 @@ def ma2_console(cid, name, W, full, drawers, lamps, seed):
     nx, ny = math.sin(ang) * 30, -math.cos(ang) * 30
     c.extrude([(bw, bv), (tw, tv), (tw + nx, tv + ny), (bw + nx, bv + ny)], 0, W, mul(G2, .8), skip=(0,), steps=6)
     s = c.panel(0, W, (bw, bv), (tw, tv), mul(G2, .92))
-    for u in (70, W - 70):
-        c.extrude([(bw + 24, 100), (rear_w - 6, 100), (rear_w - 6, 150), (bw + 90, 190)], u - 14, u + 14, (30, 30, 32), shape=False)
+    for u in (110, W - 110):
+        c.extrude([(bw + 30, 145), (rear_w - 40, 145), (rear_w - 60, 170), (bw + 108, 236)], u - 14, u + 14, (30, 30, 32), shape=False)
     arts = [art.ma2_layout, art.ma2_executors, art.ma2_sheet] if full else [art.ma2_executors, art.ma2_sheet]
     base = off + 30 if not full else 24
     for i, f in enumerate(arts):
+        if ultra and i == 0:  # no second screen: a blank glossy cover instead
+            s.rect(0, 5, base + 341, s.L - 10, (11, 11, 13), 1)
+            s.line([(10, 24), (base + 225, 24)], (62, 63, 68), 1)
+            continue
         s.screen(base + i * 349, 22, 330, 206, f, 5, 1.25 if not full else 1.3)
     kx = base + len(arts) * 349 + 10
     s.keys(kx, 46, 1, 9, 1, 19.5, **dict(G2_KEY, h=14))
@@ -464,11 +512,7 @@ def ma2_console(cid, name, W, full, drawers, lamps, seed):
         s.rect(W - 58 + i * 22, 24, 14, 5, (150, 152, 156), 1)
     s.text(W - 66, 196, "2", 60, mul(G2, 1.5))
     s.text(W - 66, 196, "grandMA", 13, (205, 207, 212))
-    if "ultra" in cid:
-        s.text(W - 66, 160, "ultra-light", 8, (180, 182, 188), False)
-    elif not full:
-        s.text(W - 66, 160, "light", 8, (180, 182, 188), False)
-    r = c.rear_panel(24, W - 24, rear_w + 1, 62, 130, mul(G2, .75))
+    r = c.rear_panel(ins + 26, W - ins - 26, rear_w + 1, 40, 138, mul(G2, .6))
     art.rear(r, "ma2")
     if lamps:
         for u in (W * .2, W * .9):
@@ -521,7 +565,7 @@ def grandma2_fader_wing():
         for i in range(5):
             p.line([(a0 + 9.3 + i * 18.6, 196), (a0 + 9.3 + i * 18.6, 220)], (90, 60, 10), .7)
             p.fader(a0 + i * 18.6, 98, 84, (.1, .5, .8, .3, .05)[(i + g) % 5], **dict(F2, cap=(14, 24), scale=(140, 142, 146)))
-    p.knob(386, 244, 19, **K2)
+    p.knob(386, 244, 19.8, **K2)
     p.keys(388, 30, 1, 7, 1, 25, skip=((0, 3),), **G2_KEY)
     r = c.rear_panel(10, 415, 368, 30, 142, mul(G2, .75))
     art.ether(r, 330, 60, 1)
@@ -633,7 +677,7 @@ def ma3_command(p, o):
                 p.key(A(x), B(y), **dict(k, **kw))
     ks((352, 365), (126, 138, 150))
     for x in (391, 432, 473, 514, 556):
-        p.dual_encoder(A(x), B(139), 27)
+        p.dual_encoder(A(x), B(139))
     p.mini_encoder(A(580), B(124), WHITE, 3)
     for x, q in ((351.5, .35), (364.5, .05)):
         p.fader(A(x), B(255), 108, q, (15, 24), (54, 54, 58), (240, 240, 240), (70, 72, 78))
@@ -674,7 +718,7 @@ def ma3_command_full(p, o):
                 p.key(A(x), B(y), **dict(k, **kw))
     ks((495, 505), (197, 205, 213))
     for x in (535, 567, 599, 631, 663):
-        p.dual_encoder(A(x), B(205), 27, ring=(150, 90, 30))
+        p.dual_encoder(A(x), B(205), ring=(255, 170, 70))
     ks((688,), (213,))
     p.mini_encoder(A(688), B(200), WHITE, 3)
     p.screen(A(510), B(271), 150, 98, art.ma3_colorfaders, 4, 1.15)
@@ -712,19 +756,51 @@ def ma3_master(p, o):
         p.key(o + 11, b, 24, 15, k["color"], k["legend"], 5.5)
 
 
-def ma3_desk(c, u0, u1, letterbox=True, rest=110, slope=34, split=()):
-    """Desk section: arm rest, control panel and (optionally) the letterbox screen wedge."""
+def ma3_drawer(c, u0, u1, profile, colors):
+    """The middle arm rest slides out 105 mm over the keyboard."""
+    i = len(c.drawers)
+    c.drawers.append((u0, u1))
+    for opened in (False, True):
+        c.layer = (i, opened)
+        c.extrude([(w - (105 if opened else 0), v) for w, v in profile], u0, u1, colors, steps=3)
+        rest_logo(c, u1 - 62, 62 - (105 if opened else 0), 74 + 22 * 9 / 70, 9 / 70, mul(G3, 1.55))
+        if opened:
+            c.box(u0, u1, 34, 56, 3, 110, mul(G3, .55), shape=True)
+            for a, b in ((u0, u0 + 12), (u1 - 12, u1)):
+                c.box(a, b, 56, 72, 3, 110, mul(G3, .9), shape=True)
+                c.box(a + 4, b - 4, 72, 72.8, 3, 110, (92, 93, 98))
+            t = c.panel(u0 + 12, u1 - 12, (5, 57), (109, 69), (16, 16, 18), edge=False)
+            c.box(u0 + 12, u1 - 12, 56, 68.5, 108.5, 110, mul(G3, .6))
+            qwerty(t, 6, 5, t.W - 84, t.L - 9, (50, 50, 54), (222, 224, 230))
+            t.rect(t.W - 70, 5, 64, t.L - 9, (44, 44, 48), 2, outline=(66, 66, 70), lw=1)
+    c.layer = None
+
+
+def ma3_desk(c, u0, u1, letterbox=True, rest=110, slope=34, split=(), drawer=None):
+    """Desk section: arm rest, control panel and (optionally) the letterbox screen wedge.
+
+    drawer is the index of the arm rest section that pulls out.
+    """
     L = 325
     w1 = rest + math.sqrt(L * L - slope * slope)
     v0 = 82
     v1 = v0 + slope
     D0 = 539 if letterbox else w1 + 8
     prof = [(16, 14), (D0 - 24, 14), (D0, 30), (D0, v1), (w1, v1), (rest, v0)]
-    c.extrude(prof + [(16, v0 - 40)], u0, u1, [mul(G3, f) for f in (.5, .6, .8, .9, 1, .9, .8)], skip=(4,), steps=5)
+    if drawer is None:
+        c.extrude(prof + [(16, v0 - 40)], u0, u1, [mul(G3, f) for f in (.5, .6, .8, .9, 1, .9, .8)], skip=(4,), steps=5)
+    else:  # leave room for the keyboard under the arm rest
+        c.extrude([(rest, 14)] + prof[1:], u0, u1, [mul(G3, f) for f in (.5, .6, .8, .9, 1, .8)], skip=(4,), steps=5)
+        c.box(u0, u1, 14, 34, 16, rest, mul(G3, .7), shape=True)
     edges = [u0] + list(split) + [u1]
-    for a, b in zip(edges, edges[1:]):
-        c.extrude([(0, 34), (0, 46), (10, 60), (40, 74), (rest, v0 + 1), (rest, 34)], a + (1.5 if a > u0 else 0), b - (1.5 if b < u1 else 0),
-                  [mul(G3, .9), mul(G3, 1.15), mul(G3, 1.4), mul(G3, 1.55), mul(G3, .7), mul(G3, .5)], steps=3)
+    for i, (a, b) in enumerate(zip(edges, edges[1:])):
+        args = (a + (1.5 if a > u0 else 0), b - (1.5 if b < u1 else 0),
+                [(0, 34), (0, 46), (10, 60), (40, 74), (rest, v0 + 1), (rest, 34)],
+                [mul(G3, .9), mul(G3, 1.15), mul(G3, 1.4), mul(G3, 1.55), mul(G3, .7), mul(G3, .5)])
+        if i == drawer:
+            ma3_drawer(c, *args)
+        else:
+            c.extrude(args[2], args[0], args[1], args[3], steps=3)
     p = c.panel(u0, u1, (rest, v0), (w1, v1), G3)
     lb = None
     if letterbox:
@@ -766,7 +842,7 @@ def ma3_side_module(p, o):
     """Extension block: right-hand encoders, wheels and keys."""
     k = G3_KEY
     for b in (266, 196):
-        p.knob(o + 26, b, 18, 18, (58, 58, 62), False)
+        p.knob(o + 26, b, 18, 15, (52, 52, 56), None)
         p.keys(o + 4, b - 32, 3, 1, 21, 1, **dict(k, h=11))
     for i in range(2):
         p.wheel(o + 13 + i * 26, 112, 17, 58, (34, 34, 36), 15)
@@ -784,7 +860,8 @@ def ma3_big(cid, name, full, wing, seed):
     W = body + 2 * pad
     c = Console(cid, name, W, 584 if wing else 539, 1.6 if full else 1.4, seed=seed)
     split = [pad + body - 640, pad + body - 170]
-    p, lb, r, w1, v1, D0 = ma3_desk(c, pad, pad + body, split=[pad + 402] + split if full else split)
+    p, lb, r, w1, v1, D0 = ma3_desk(c, pad, pad + body, split=[pad + 402] + split if full else split,
+                                     drawer=2 if full else 1)
     off = 0
     if full:
         ma3_execs(p, 22, 3)
@@ -911,9 +988,9 @@ BUILDERS = [
     grandma1_micro,
     grandma1_pico,
     grandma1_replay,
-    lambda: ma2_console("grandma2_full_size", "grandMA2 full-size", 1284, True, True, True, 21),
-    lambda: ma2_console("grandma2_light", "grandMA2 light", 935, False, True, False, 22),
-    lambda: ma2_console("grandma2_ultra_light", "grandMA2 ultra-light", 935, False, False, False, 23),
+    lambda: ma2_console("grandma2_full_size", "grandMA2 full-size", 1284, "full", True, 21),
+    lambda: ma2_console("grandma2_light", "grandMA2 light", 935, "light", False, 22),
+    lambda: ma2_console("grandma2_ultra_light", "grandMA2 ultra-light", 935, "ultra", True, 23),
     grandma2_replay,
     grandma2_fader_wing,
     ma2_onpc_command_wing,

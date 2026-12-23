@@ -2,7 +2,11 @@ package dev.showcontrolessentials.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -15,30 +19,78 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/** A console two blocks wide, built from parts. Left and right are as seen by the operator. */
+/**
+ * A console two blocks wide, built from parts. Left and right are as seen by the operator.
+ *
+ * <p>Right-clicking a console that has drawers opens or shuts the one nearest to the click. Every
+ * part holds the state of all drawers, because one drawer can lie across several blocks.</p>
+ */
 public class WideConsoleBlock extends ConsoleBlock {
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class, Part.LEFT, Part.RIGHT);
 
-    private final Map<Part, Map<Direction, VoxelShape>> partShapes = new EnumMap<>(Part.class);
+    /** True while the drawer is open; drawer 1 is the operator's leftmost. */
+    public static final List<BooleanProperty> DRAWERS = List.of(BooleanProperty.create("drawer_1"),
+            BooleanProperty.create("drawer_2"), BooleanProperty.create("drawer_3"));
+
+    /** Hands the model to createBlockStateDefinition, which runs before any field is set. */
+    private static final ThreadLocal<ConsoleModel> CONSTRUCTING = new ThreadLocal<>();
+
+    private final ConsoleModel model;
+    /** Shapes by part and by which drawers are open (bit i for drawer i). */
+    private final Map<Part, List<Map<Direction, VoxelShape>>> partShapes = new EnumMap<>(Part.class);
 
     public WideConsoleBlock(ConsoleModel model) {
-        super(model, properties().pushReaction(PushReaction.DESTROY));
+        super(model, constructing(model));
+        CONSTRUCTING.remove();
+        this.model = model;
         // A part's centre offset: the operator's right is -x for a north-facing console.
         List<Part> parts = parts();
         for (int i = 0; i < parts.size(); i++) {
-            partShapes.put(parts.get(i), shapes(model, 1 - parts.size() / 2.0 + i));
+            List<Map<Direction, VoxelShape>> byDrawers = new ArrayList<>();
+            for (int mask = 0; mask < 1 << model.drawers().size(); mask++) {
+                List<double[][]> boxes = new ArrayList<>(List.<double[][]>of(model.boxes()));
+                List<double[][]> open = new ArrayList<>();
+                for (int d = 0; d < model.drawers().size(); d++) {
+                    ConsoleModel.Drawer drawer = model.drawers().get(d);
+                    if ((mask >> d & 1) != 0) {
+                        open.add(drawer.open());
+                    } else {
+                        boxes.add(drawer.closed());
+                    }
+                }
+                byDrawers.add(shapes(boxes, open, centerX(parts.size(), i)));
+            }
+            partShapes.put(parts.get(i), byDrawers);
         }
-        registerDefaultState(defaultBlockState().setValue(part(), Part.LEFT));
+        BlockState state = defaultBlockState().setValue(part(), Part.LEFT);
+        for (int d = 0; d < model.drawers().size(); d++) {
+            state = state.setValue(DRAWERS.get(d), false);
+        }
+        registerDefaultState(state);
+    }
+
+    private static Properties constructing(ConsoleModel model) {
+        CONSTRUCTING.set(model);
+        return properties().pushReaction(PushReaction.DESTROY);
+    }
+
+    private static double centerX(int parts, int index) {
+        return 1 - parts / 2.0 + index;
     }
 
     /** The part property; overridden by wider consoles. Called from the constructor, so it must not use fields. */
@@ -54,6 +106,9 @@ public class WideConsoleBlock extends ConsoleBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(part());
+        for (int d = 0; d < CONSTRUCTING.get().drawers().size(); d++) {
+            builder.add(DRAWERS.get(d));
+        }
     }
 
     private int index(BlockState state) {
@@ -114,6 +169,52 @@ public class WideConsoleBlock extends ConsoleBlock {
     }
 
     @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+                                 BlockHitResult hit) {
+        if (model.drawers().isEmpty()) {
+            return super.use(state, level, pos, player, hand, hit);
+        }
+        if (!level.isClientSide) {
+            int drawer = drawerAt(state, pos, hit.getLocation());
+            boolean open = !state.getValue(DRAWERS.get(drawer));
+            for (int i = 0; i < parts().size(); i++) {
+                BlockPos other = partPos(state, pos, i);
+                BlockState part = level.getBlockState(other);
+                if (isPart(state, part, i)) {
+                    level.setBlock(other, part.setValue(DRAWERS.get(drawer), open), Block.UPDATE_ALL);
+                }
+            }
+            level.playSound(null, pos, open ? SoundEvents.BARREL_OPEN : SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS,
+                    0.5F, 1.2F + level.random.nextFloat() * 0.1F);
+            level.gameEvent(player, open ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** The drawer under the click, or the nearest one when the click is beside them all. */
+    private int drawerAt(BlockState state, BlockPos pos, Vec3 hit) {
+        double wx = hit.x - pos.getX();
+        double wz = hit.z - pos.getZ();
+        double x = switch (state.getValue(FACING)) {
+            case EAST -> wz;
+            case SOUTH -> 1 - wx;
+            case WEST -> 1 - wz;
+            default -> wx;
+        } - centerX(parts().size(), index(state));
+        int best = 0;
+        double bestDistance = Double.MAX_VALUE;
+        for (int d = 0; d < model.drawers().size(); d++) {
+            ConsoleModel.Drawer drawer = model.drawers().get(d);
+            double distance = Math.max(0, Math.max(drawer.x0() - x, x - drawer.x1()));
+            if (distance < bestDistance) {
+                best = d;
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+
+    @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         // In creative the left part, which holds the drop, must go first without dropping its item.
         if (!level.isClientSide && player.isCreative() && index(state) > 0) {
@@ -129,7 +230,13 @@ public class WideConsoleBlock extends ConsoleBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return partShapes.get(state.getValue(part())).get(state.getValue(FACING));
+        int mask = 0;
+        for (int d = 0; d < model.drawers().size(); d++) {
+            if (state.getValue(DRAWERS.get(d))) {
+                mask |= 1 << d;
+            }
+        }
+        return partShapes.get(state.getValue(part())).get(mask).get(state.getValue(FACING));
     }
 
     @Override
