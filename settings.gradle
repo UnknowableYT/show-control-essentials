@@ -6,4 +6,37 @@ pluginManagement {
     }
 }
 
+// Downloads the JDK that build.gradle asks for from Eclipse Adoptium when it is not installed.
+// The usual foojay-resolver plugin is not used: its service refuses requests from Java 8.
+abstract class AdoptiumResolver implements JavaToolchainResolver {
+    @Override
+    java.util.Optional<JavaToolchainDownload> resolve(JavaToolchainRequest request) {
+        def platform = request.buildPlatform
+        def os = [WINDOWS: 'windows', LINUX: 'linux', MAC_OS: 'mac'][platform.operatingSystem.name()]
+        def arch = [X86_64: 'x64', AARCH64: 'aarch64'][platform.architecture.name()]
+        if (os == null || arch == null) {
+            return java.util.Optional.empty()
+        }
+        def version = request.javaToolchainSpec.languageVersion.get().asInt()
+        return java.util.Optional.of(JavaToolchainDownload.fromUri(URI.create(
+                "https://api.adoptium.net/v3/binary/latest/${version}/ga/${os}/${arch}/jdk/hotspot/normal/eclipse")))
+    }
+}
+
+abstract class AdoptiumPlugin implements Plugin<Settings> {
+    @javax.inject.Inject
+    protected abstract JavaToolchainResolverRegistry getRegistry()
+
+    @Override
+    void apply(Settings settings) {
+        settings.plugins.apply('jvm-toolchain-management')
+        registry.register(AdoptiumResolver)
+        settings.toolchainManagement.jvm.javaRepositories.repository('adoptium') {
+            resolverClass = AdoptiumResolver
+        }
+    }
+}
+
+apply plugin: AdoptiumPlugin
+
 rootProject.name = 'ShowControlEssentials'
