@@ -14,6 +14,9 @@ F1 = dict(cap=(13, 20), color=(150, 153, 155), mark=(250, 250, 250), scale=(190,
 K1 = dict(H=18, color=(150, 153, 156), dimple=(.42, .36))
 
 
+APART = .6  # mm between surfaces that would share a plane: any closer and they flicker with Embeddium
+
+
 def badge(p, a, b, s=1.0, sub="grandMA"):
     for i, ch in enumerate("MA"):
         p.rect(a - 19 * s + i * 20 * s, b - 8 * s, 18 * s, 17 * s, (212, 216, 218))
@@ -469,7 +472,7 @@ def ma2_console(cid, name, W, model, lamps, seed):
         grip = (26, 26, 28)
         c.extrude([(rear_w, 128), (rear_w, 146), (rear_w + 28, 140), (rear_w + 38, 126)], u, u + 22, grip, shape=False)
         c.extrude([(rear_w, 22), (rear_w, 40), (rear_w + 38, 58), (rear_w + 28, 34)], u, u + 22, grip, shape=False)
-        c.box(u, u + 22, 50, 130, rear_w + 24, rear_w + 38, grip, shape=True)
+        c.box(u + APART, u + 22 - APART, 50, 130, rear_w + 24, rear_w + 38, grip, shape=True)
     p = c.panel(0, W, (w_desk, v0), (w1, v1), G2)
     Y = lambda y: (315 - y) * 1.774
     X = lambda x: off + (x - 120) * 1.774
@@ -772,8 +775,8 @@ def ma3_drawer(c, u0, u1, profile, colors):
         c.extrude([(w - (105 if opened else 0), v) for w, v in profile], u0, u1, colors, steps=3)
         rest_logo(c, u1 - 62, 62 - (105 if opened else 0), 74 + 22 * 9 / 70, 9 / 70, mul(G3, 1.55))
         if opened:
-            c.box(u0, u1, 34, 56, 3, 110, mul(G3, .55), shape=True)
-            for a, b in ((u0, u0 + 12), (u1 - 12, u1)):
+            c.box(u0 + APART, u1 - APART, 34 + APART, 56, 3, 110, mul(G3, .55), shape=True)
+            for a, b in ((u0 + APART, u0 + 12), (u1 - 12, u1 - APART)):
                 c.box(a, b, 56, 72, 3, 110, mul(G3, .9), shape=True)
                 c.box(a + 4, b - 4, 72, 72.8, 3, 110, (92, 93, 98))
             t = c.panel(u0 + 12, u1 - 12, (5, 57), (109, 69), (16, 16, 18), edge=False)
@@ -801,7 +804,7 @@ def ma3_desk(c, u0, u1, letterbox=True, rest=110, slope=34, split=(), drawer=Non
         c.box(u0, u1, 14, 34, 16, rest, mul(G3, .7), shape=True)
     edges = [u0] + list(split) + [u1]
     for i, (a, b) in enumerate(zip(edges, edges[1:])):
-        args = (a + (1.5 if a > u0 else 0), b - (1.5 if b < u1 else 0),
+        args = (a + (1.5 if a > u0 else APART), b - (1.5 if b < u1 else APART),
                 [(0, 34), (0, 46), (10, 60), (40, 74), (rest, v0 + 1), (rest, 34)],
                 [mul(G3, .9), mul(G3, 1.15), mul(G3, 1.4), mul(G3, 1.55), mul(G3, .7), mul(G3, .5)])
         if i == drawer:
@@ -823,7 +826,7 @@ def ma3_wing(c, W, w0, v0, screens, L=246, ang=70, arm_w=None, inset=0, blank=No
     t = math.radians(ang)
     w1, v1 = w0 + math.cos(t) * L, v0 + math.sin(t) * L
     nx, ny = math.sin(t) * 20, -math.cos(t) * 20
-    c.extrude([(w0, v0), (w1, v1), (w1 + nx, v1 + ny), (w0 + nx, v0 + ny)], inset, W - inset, mul(G3, .9), skip=(0, 2), steps=4)
+    c.extrude([(w0, v0), (w1, v1), (w1 + nx, v1 + ny), (w0 + nx, v0 + ny)], inset + APART, W - inset - APART, mul(G3, .9), skip=(0, 2), steps=4)
     s = c.panel(inset, W - inset, (w0, v0), (w1, v1), (17, 17, 19), noise=1, density=4)
     b = c.rear_panel(inset, W - inset, w0 + nx, v0 + ny, v1 + ny, mul(G3, .95), lean=w1 - w0, density=2.6)
     m, h = b.W / 2, b.L / 2
