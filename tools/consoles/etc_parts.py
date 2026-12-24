@@ -80,7 +80,7 @@ def screen_wing(c, u0, u1, w, v, top, ang, color, face=None, th=26):
     L = (top - v) / math.sin(t)
     a, b = w + math.cos(t) * L, top
     nx, ny = math.sin(t) * th, -math.cos(t) * th
-    c.extrude([(w, v), (a, b), (a + nx, b + ny), (w + nx, v + ny)], u0, u1, mul(color, .85), skip=(0,), steps=5)
+    c.extrude([(w, v), (a, b), (a + nx, b + ny), (w + nx, v + ny)], u0 + .6, u1 - .6, mul(color, .85), skip=(0,), steps=5)  # clear of the desk's side planes
     return c.panel(u0, u1, (w, v), (a, b), face or color)
 
 

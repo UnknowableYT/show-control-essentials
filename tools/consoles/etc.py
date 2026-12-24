@@ -367,7 +367,7 @@ def eos_ti(gio=False):
 def ion():
     c = console("ion", "Ion", 455, 462, 142)
     p = desk(c, 58, 124, 66, BLACK, (36, 36, 38), cheek=12, cheek_color=(44, 44, 47), up=8)
-    for u in (2.4, 455 - 2.4):  # light trim lines
+    for u in (2, 455 - 2):  # light trim lines
         c.box(u - 2.6, u + 2.6, 47, 50, 100, 440, (190, 192, 196))
     p.fader(24, p.L - 104, 62, .8, H=9, **CAP)
     p.keys(24, p.L - 22, 1, 1, 1, 1, **KEY)
@@ -673,7 +673,7 @@ def hog_programming(p, o, disp=True, step=60.5, r=22):
         p.knob(x, B(243), r, 16, dark, None, 22)
         for t in range(3):  # finger holes
             an = math.pi / 2 + t * math.tau / 3
-            q = p.at(x + math.cos(an) * r * .5, B(243) + math.sin(an) * r * .5, 16.4)
+            q = p.at(x + math.cos(an) * r * .5, B(243) + math.sin(an) * r * .5, 16.7)
             pts = [q + p.ea * math.cos(v * math.tau / 8) * r * .27 + p.eb * math.sin(v * math.tau / 8) * r * .27 for v in range(8)]
             p.c.poly(pts, p.n, p.c.swatch((12, 12, 13)))
         p.circle(x - r * .9, B(243) - r * 1.35, 4, (170, 160, 250))
@@ -744,13 +744,13 @@ def hog(model):
     jacks(r, "true1 fan logo usb*2 dmx*4 label" if model == "wing" else "true1 fan logo label usb*4 dp*2 eth*2 dmx*4 din*3 bnc xlr3")
     if model == "stage":
         for u in (20, W - 20):
-            c.box(u - 11, u + 11, 112, 150, D - 40, D - 12, (24, 24, 26))
+            c.box(u - 11, u + 11, 108, 150, D - 40, D - 12, (24, 24, 26))
             c.cyl((u - 16, 140, D - 26), (1, 0, 0), 8, 32, (18, 18, 19), 10)
     if model == "tour":
         t = screen_wing(c, W / 2 - 290, W / 2 + 290, w1 + 104, 206, H, 74, (30, 30, 33), th=30)
         t.screen(24, (t.L - 299) / 2, 532, 299, ep.hog_main, 5, 1.8)
-        for u in (0, W - 24):  # arms
-            c.extrude([(D - 110, 112), (D - 40, 112), (D - 30, 330), (D - 66, 330)], u, u + 24, (38, 38, 41), steps=3)
+        for u in (1.2, W - 25.2):  # arms
+            c.extrude([(D - 110, 108), (D - 40, 108), (D - 30, 330), (D - 66, 330)], u, u + 24, (38, 38, 41), steps=3)
         c.tube(vec(20, 316, D - 48), vec(W - 20, 316, D - 48), 13, (38, 38, 41), 10)
     return c
 
