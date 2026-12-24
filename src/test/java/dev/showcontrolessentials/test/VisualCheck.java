@@ -35,7 +35,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class VisualCheck {
     private static final boolean RACK = RackUnitGameTests.RACKWORKS;
     private static final String[] IDS = System.getProperty("sce.consoles") != null ? System.getProperty("sce.consoles").split(",")
-            : RACK ? new String[] {"rack_front", "rack_rear", "rack_side"} : new String[] {"grandma2_ultra_light", "grandma2_light", "grandma2_full_size",
+            : RACK ? new String[] {"rack_front_1", "rack_front_2", "rack_front_3",
+            "rack_rear_1", "rack_rear_2", "rack_rear_3", "rack_side"} : new String[] {"grandma2_ultra_light", "grandma2_light", "grandma2_full_size",
             "grandma3_light", "grandma3_full_size", "grandma3_compact_xt", "grandma1_light"};
     private static int ticks = -1;
 
@@ -86,8 +87,8 @@ public final class VisualCheck {
             if (t % 30 == 0) {
                 BlockPos p = pos(i);
                 mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().get(0)
-                        .connection.teleport(p.getX() + (RACK ? (i == 2 ? -0.9 : 0.5) : -0.5), p.getY() + (RACK ? -0.7 : 0.1),
-                                p.getZ() - (RACK ? (i == 2 ? 0.7 : 0.95) : 1.9), i == 2 && RACK ? -45 : 0, RACK ? 5 : 42));
+                        .connection.teleport(p.getX() + (RACK ? (i == 6 ? -0.9 : 0.5) : -0.5), p.getY() + (RACK ? -0.7 : 0.1),
+                                p.getZ() - (RACK ? (i == 6 ? 0.7 : 0.95) : 1.9), i == 6 && RACK ? -45 : 0, RACK ? 5 : 42));
             } else if (t % 30 == 25) {
                 Screenshot.grab(mc.gameDirectory, (RACK ? IDS[i] : IDS[i / 2] + (i % 2 == 0 ? "" : "_open")) + ".png", mc.getMainRenderTarget(), c -> { });
             }
@@ -116,14 +117,14 @@ public final class VisualCheck {
         block.setPlacedBy(level, left, state, null, ItemStack.EMPTY);
     }
 
-    /** The tallest RackWorks rack, filled with this mod's rack units from the bottom up. */
+    /** The tallest RackWorks racks, filled with this mod's rack units from the bottom up. */
     private static void placeRack(ServerLevel level, int i) {
         var block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("rackworks", "rack_server20_open"));
         BlockPos pos = pos(i);
         BlockState state = block.defaultBlockState()
-                .setValue(WideConsoleBlock.FACING, i == 1 ? Direction.SOUTH : Direction.NORTH);
+                .setValue(WideConsoleBlock.FACING, i / 3 == 1 ? Direction.SOUTH : Direction.NORTH);
         for (var property : state.getProperties()) {
-            if (i == 1 && property.getName().contains("rear") && property instanceof BooleanProperty open) {
+            if (i / 3 == 1 && property.getName().contains("rear") && property instanceof BooleanProperty open) {
                 state = state.setValue(open, true);
             }
         }
@@ -131,11 +132,16 @@ public final class VisualCheck {
         block.setPlacedBy(level, pos, state, null, ItemStack.EMPTY);
         var rack = level.getBlockEntity(pos);
         int slot = 0;
+        int page = 0; // three racks hold all the units
         for (var model : RackUnitGameTests.units()) {
-            if (slot + model.rack().units() <= 20) {
-                RackUnitGameTests.call(rack, "install", new Class<?>[] {ItemStack.class, int.class}, RackUnitGameTests.stack(model), slot);
-                slot += model.rack().units();
+            if (slot + model.rack().units() > 20) {
+                slot = 0;
+                page++;
             }
+            if (page == i % 3) {
+                RackUnitGameTests.call(rack, "install", new Class<?>[] {ItemStack.class, int.class}, RackUnitGameTests.stack(model), slot);
+            }
+            slot += model.rack().units();
         }
     }
 }

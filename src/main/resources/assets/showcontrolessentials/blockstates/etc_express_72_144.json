@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,part=left": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_left"
+    },
+    "facing=north,part=center_left": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_center_left"
+    },
+    "facing=north,part=center_right": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_center_right"
+    },
+    "facing=north,part=right": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_right"
+    },
+    "facing=east,part=left": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_left",
+      "y": 90
+    },
+    "facing=east,part=center_left": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_center_left",
+      "y": 90
+    },
+    "facing=east,part=center_right": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_center_right",
+      "y": 90
+    },
+    "facing=east,part=right": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_right",
+      "y": 90
+    },
+    "facing=south,part=left": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_left",
+      "y": 180
+    },
+    "facing=south,part=center_left": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_center_left",
+      "y": 180
+    },
+    "facing=south,part=center_right": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_center_right",
+      "y": 180
+    },
+    "facing=south,part=right": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_right",
+      "y": 180
+    },
+    "facing=west,part=left": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_left",
+      "y": 270
+    },
+    "facing=west,part=center_left": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_center_left",
+      "y": 270
+    },
+    "facing=west,part=center_right": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_center_right",
+      "y": 270
+    },
+    "facing=west,part=right": {
+      "model": "showcontrolessentials:block/console/etc_express_72_144_right",
+      "y": 270
+    }
+  }
+}

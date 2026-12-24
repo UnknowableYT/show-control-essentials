@@ -1,0 +1,418 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "center_left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "center_left",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left_drawer_1_closed"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "center_left",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left_drawer_1_open"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "center_right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "center_right",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right_drawer_2_closed"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "center_right",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right_drawer_2_open"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "right",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right_drawer_2_closed"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "right",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right_drawer_2_open"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center_left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center_left",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left_drawer_1_closed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center_left",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left_drawer_1_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center_right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center_right",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right_drawer_2_closed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center_right",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right_drawer_2_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "right",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right_drawer_2_closed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "right",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right_drawer_2_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center_left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center_left",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left_drawer_1_closed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center_left",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left_drawer_1_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center_right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center_right",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right_drawer_2_closed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center_right",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right_drawer_2_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "right",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right_drawer_2_closed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "right",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right_drawer_2_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center_left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center_left",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left_drawer_1_closed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center_left",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_left_drawer_1_open",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center_right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center_right",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right_drawer_2_closed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center_right",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_center_right_drawer_2_open",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "right",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right_drawer_2_closed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "right",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_eos_apex_20_right_drawer_2_open",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -33,8 +33,10 @@ public final class DrawerGameTests {
         for (ConsoleModel model : ConsoleModel.values()) {
             int expected = switch (model) {
                 case GRANDMA2_FULL_SIZE -> 3;
-                case GRANDMA2_LIGHT -> 2;
-                case GRANDMA3_FULL_SIZE, GRANDMA3_FULL_SIZE_CRV, GRANDMA3_LIGHT, GRANDMA3_LIGHT_CRV -> 1;
+                case GRANDMA2_LIGHT, ETC_EOS_APEX_10, ETC_EOS_APEX_20 -> 2;
+                case GRANDMA3_FULL_SIZE, GRANDMA3_FULL_SIZE_CRV, GRANDMA3_LIGHT, GRANDMA3_LIGHT_CRV, ETC_EOS_APEX_5,
+                        ETC_EOS_APEX_FP, ETC_GIO_AT_5, ETC_COBALT_10, ETC_COBALT_20, ETC_TOUR_HOG, ETC_STAGE_HOG,
+                        ETC_HOG_4, ETC_HOG_4_18 -> 1;
                 default -> 0;
             };
             helper.assertTrue(model.drawers().size() == expected, model.id() + " has " + model.drawers().size() + " drawers");

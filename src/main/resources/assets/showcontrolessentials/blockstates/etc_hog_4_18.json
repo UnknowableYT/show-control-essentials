@@ -1,0 +1,293 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "center"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "center",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center_drawer_1_closed"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "center",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center_drawer_1_open"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "right",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right_drawer_1_closed"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "right",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right_drawer_1_open"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center_drawer_1_closed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center_drawer_1_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "right",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right_drawer_1_closed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "right",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right_drawer_1_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center_drawer_1_closed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center_drawer_1_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "right",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right_drawer_1_closed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "right",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right_drawer_1_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center_drawer_1_closed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_center_drawer_1_open",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "right",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right_drawer_1_closed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "right",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/etc_hog_4_18_right_drawer_1_open",
+        "y": 270
+      }
+    }
+  ]
+}

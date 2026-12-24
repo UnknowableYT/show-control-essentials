@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A console two blocks wide, built from parts. Left and right are as seen by the operator.
+ * A console two blocks wide, built from parts; wider ones extend it. Left and right are as seen by the operator.
  *
  * <p>Right-clicking a console that has drawers opens or shuts the one nearest to the click. Every
  * part holds the state of all drawers, because one drawer can lie across several blocks.</p>
@@ -250,7 +250,9 @@ public class WideConsoleBlock extends ConsoleBlock {
 
     public enum Part implements StringRepresentable {
         LEFT("left"),
+        CENTER_LEFT("center_left"),
         CENTER("center"),
+        CENTER_RIGHT("center_right"),
         RIGHT("right");
 
         private final String name;

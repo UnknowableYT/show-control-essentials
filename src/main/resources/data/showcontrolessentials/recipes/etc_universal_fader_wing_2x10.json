@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:iron_block"
+  },
+  "result": "showcontrolessentials:etc_universal_fader_wing_2x10",
+  "count": 1
+}

@@ -1,0 +1,127 @@
+{
+  "parent": "forge:item/default",
+  "gui_light": "front",
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "showcontrolessentials:block/console/etc_eos_apex_20",
+    "display": {
+      "thirdperson_righthand": {
+        "rotation": [
+          75,
+          45,
+          0
+        ],
+        "translation": [
+          0,
+          4,
+          1
+        ],
+        "scale": [
+          0.20900000000000002,
+          0.20900000000000002,
+          0.20900000000000002
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          75,
+          45,
+          0
+        ],
+        "translation": [
+          0,
+          4,
+          1
+        ],
+        "scale": [
+          0.20900000000000002,
+          0.20900000000000002,
+          0.20900000000000002
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          10,
+          160,
+          0
+        ],
+        "translation": [
+          0,
+          5,
+          0
+        ],
+        "scale": [
+          0.24700000000000003,
+          0.24700000000000003,
+          0.24700000000000003
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          10,
+          200,
+          0
+        ],
+        "translation": [
+          0,
+          5,
+          0
+        ],
+        "scale": [
+          0.24700000000000003,
+          0.24700000000000003,
+          0.24700000000000003
+        ]
+      },
+      "ground": {
+        "translation": [
+          0,
+          5,
+          0
+        ],
+        "scale": [
+          0.22799999999999998,
+          0.22799999999999998,
+          0.22799999999999998
+        ]
+      },
+      "head": {
+        "translation": [
+          0,
+          14,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          -60,
+          180,
+          0
+        ],
+        "translation": [
+          0,
+          0,
+          -2
+        ],
+        "scale": [
+          0.38,
+          0.38,
+          0.38
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "showcontrolessentials:item/console/etc_eos_apex_20"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,part=left": {
+      "model": "showcontrolessentials:block/console/etc_universal_fader_wing_1x20_left"
+    },
+    "facing=north,part=right": {
+      "model": "showcontrolessentials:block/console/etc_universal_fader_wing_1x20_right"
+    },
+    "facing=east,part=left": {
+      "model": "showcontrolessentials:block/console/etc_universal_fader_wing_1x20_left",
+      "y": 90
+    },
+    "facing=east,part=right": {
+      "model": "showcontrolessentials:block/console/etc_universal_fader_wing_1x20_right",
+      "y": 90
+    },
+    "facing=south,part=left": {
+      "model": "showcontrolessentials:block/console/etc_universal_fader_wing_1x20_left",
+      "y": 180
+    },
+    "facing=south,part=right": {
+      "model": "showcontrolessentials:block/console/etc_universal_fader_wing_1x20_right",
+      "y": 180
+    },
+    "facing=west,part=left": {
+      "model": "showcontrolessentials:block/console/etc_universal_fader_wing_1x20_left",
+      "y": 270
+    },
+    "facing=west,part=right": {
+      "model": "showcontrolessentials:block/console/etc_universal_fader_wing_1x20_right",
+      "y": 270
+    }
+  }
+}

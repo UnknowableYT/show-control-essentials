@@ -266,10 +266,10 @@ def rack_unit(cid, name, depth, units, density, seed, tex=(512, 512)):
     return c
 
 
-def rack(c, height, color=(40, 41, 43), handles=False, body_w=440):
+def rack(c, height, color=(40, 41, 43), handles=False, body_w=440, body=None):
     W, D = c.W, c.D
     dw = (W - body_w) / 2
-    c.box(dw, W - dw, 3, height - 1, 4, D, mul(color, .95), shape=True)
+    c.box(dw, W - dw, 3, height - 1, 4, D, body or mul(color, .95), shape=True)
     c.box(0, W, 1, height, 0, 4, color, shape=True)
     p = c.panel(0, W, (-.6, 1), (-.6, height), color)
     for a in (10, W - 10):
@@ -280,7 +280,7 @@ def rack(c, height, color=(40, 41, 43), handles=False, body_w=440):
             for b in (14, height - 14):
                 c.box(a - 5, a + 5, b - 5, b + 5, -30, 0, (26, 26, 27))
             c.box(a - 6, a + 6, 8, height - 8, -40, -28, (30, 30, 31), shape=True)
-    r = c.rear_panel(dw + 2, W - dw - 2, D + .8, 5, height - 4, mul(color, .85))
+    r = c.rear_panel(dw + 2, W - dw - 2, D + .8, 5, height - 4, mul(body or color, .85))
     return p, r
 
 

@@ -37,7 +37,7 @@ idea: put it on a redstone line, configure it, done.
 - **MIDI Button** - a vanilla-style stone button (place it on a floor, wall or ceiling) that
   sends a momentary Note On/Off (or CC pulse) when right-clicked. It comes in 16 stage
   colours; the colour row in the GUI can be clicked or scrolled.
-- **Decorative grandMA consoles and MA network processors** - 30 detailed, non-working models (see below).
+- **Decorative grandMA and ETC consoles, with their processors** - 109 detailed, non-working models (see below).
   The rack units among them fit RackWorks racks.
 - Everything appears only in the **Show Control Essentials** creative tab.
 - The MIDI block and button textures are 16x16; the consoles use detailed OBJ models.
@@ -108,7 +108,7 @@ signal of 1-15 is enough; the block does not need a full 15.
 ## Decorative consoles
 
 Non-working props at 2.33x real size, to match RackWorks desks, with glowing screens. They face you when placed.
-Most take up two blocks side by side, and full-size consoles three (grandMA3 full-size is 3 blocks wide); placing needs
+Most take up two or three blocks side by side, and the longest (Eos Apex 20, Express 72/144) four; placing needs
 room for every part. Models are deeper than a block and reach into the block behind.
 
 - **MA network processors:** MA NSP (1U), MA NPU (3U), grandMA3 processing unit M, L and XL (2U)
@@ -118,14 +118,32 @@ room for every part. Models are deeper than a block and reach into the block beh
 - **grandMA3:** full-size, full-size CRV, light, light CRV, compact XT, compact, extension,
   replay unit, onPC command wing XT, onPC command wing, onPC fader wing, onPC rack-unit
 
+ETC's lighting consoles, wings and processors:
+
+- **Eos family:** Eos Apex 5, 10, 20 and FP, Gio @5, Ion Xe, Ion Xe 20, Element 2, Eos Ti, Gio, Ion, Element 40 and 60,
+  the original Eos
+- **Eos wings:** Programming Wing, Motorized Fader Wing 10 and 20, Fader Wing 20 and 40, TK 10, TK 10-RM,
+  Universal Fader Wing 1x20, 2x10 and 2x20
+- **Eos processors:** Eos Apex Processor, Ion Xe RPU, Remote Interface (RVI), Expansion Processor, Eos RPU, Ion RPU
+- **Congo and Cobalt:** Congo, Congo jr, Congo Kid, Cobalt 10 and 20, Congo and Cobalt Light Server
+- **SmartFade and ColorSource:** SmartFade 1248, 1296, 2496 and ML, ColorSource 20, 20 AV, 40 and 40 AV
+- **Hog:** Tour Hog, Stage Hog, Flex Hog, Gig Hog, Hog Tour Wing, HPU+
+- **Hog 4:** Hog 4, Hog 4-18, Full Boar 4, Road Hog 4, Road Hog 4-21, HedgeHog 4 and 4X, Nano Hog 4, Hoglet 4,
+  MiniWing, Playback Wing, Master Wing, HPU, Rack Hog 4, DMX Processor 8000
+- **Older desks:** Express 125, 250, 24/48, 48/96 and 72/144, Expression, Insight 2x, Obsession, Obsession II, Vision,
+  Idea, MicroVision, Reflection
+
+No published size was found for the Insight 2x, Obsession, Vision, Idea, MicroVision and Reflection, so theirs are
+estimated from photos.
+
 ### Rack units
 
-The replay units, the onPC rack-unit and the network processors are one block wide, at the 2x scale of RackWorks'
+The replay units, the onPC rack-unit, the TK 10-RM and the processors and light servers are one block wide, at the 2x scale of RackWorks'
 racks. With [RackWorks](https://github.com/G0TH-mmy/RackWorks) installed, right-click an open rack case with one in hand
 to install it, as with RackWorks' own gear. RackWorks is optional: without it they are plain blocks.
 
 The models and screen artwork were made from scratch for this mod. It is a fan project and is not
-affiliated with or endorsed by MA Lighting; grandMA is their trademark.
+affiliated with or endorsed by MA Lighting or ETC; the product names are their trademarks.
 
 ## Bugs and suggestions
 

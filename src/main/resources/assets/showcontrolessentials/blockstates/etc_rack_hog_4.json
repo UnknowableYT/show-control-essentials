@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "showcontrolessentials:block/console/etc_rack_hog_4"
+    },
+    "facing=east": {
+      "model": "showcontrolessentials:block/console/etc_rack_hog_4",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "showcontrolessentials:block/console/etc_rack_hog_4",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "showcontrolessentials:block/console/etc_rack_hog_4",
+      "y": 270
+    }
+  }
+}

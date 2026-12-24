@@ -1,0 +1,127 @@
+{
+  "parent": "forge:item/default",
+  "gui_light": "front",
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "showcontrolessentials:block/console/etc_express_48_96",
+    "display": {
+      "thirdperson_righthand": {
+        "rotation": [
+          75,
+          45,
+          0
+        ],
+        "translation": [
+          0,
+          4,
+          1
+        ],
+        "scale": [
+          0.24750000000000003,
+          0.24750000000000003,
+          0.24750000000000003
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          75,
+          45,
+          0
+        ],
+        "translation": [
+          0,
+          4,
+          1
+        ],
+        "scale": [
+          0.24750000000000003,
+          0.24750000000000003,
+          0.24750000000000003
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          10,
+          160,
+          0
+        ],
+        "translation": [
+          0,
+          5,
+          0
+        ],
+        "scale": [
+          0.29250000000000004,
+          0.29250000000000004,
+          0.29250000000000004
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          10,
+          200,
+          0
+        ],
+        "translation": [
+          0,
+          5,
+          0
+        ],
+        "scale": [
+          0.29250000000000004,
+          0.29250000000000004,
+          0.29250000000000004
+        ]
+      },
+      "ground": {
+        "translation": [
+          0,
+          5,
+          0
+        ],
+        "scale": [
+          0.27,
+          0.27,
+          0.27
+        ]
+      },
+      "head": {
+        "translation": [
+          0,
+          14,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          -60,
+          180,
+          0
+        ],
+        "translation": [
+          0,
+          0,
+          -2
+        ],
+        "scale": [
+          0.45,
+          0.45,
+          0.45
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "showcontrolessentials:item/console/etc_express_48_96"
+      }
+    }
+  }
+}
