@@ -18,6 +18,7 @@ import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraftforge.api.distmarker.Dist;
@@ -26,10 +27,15 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/** Dev only: run with "gradlew runVisual". */
+/**
+ * Dev only: run with "gradlew runVisual". With -Prackworks it pictures the rack units in a RackWorks rack instead,
+ * front and rear; with -Pconsoles=id,id,... other consoles.
+ */
 @Mod.EventBusSubscriber(modid = MidiInterfaceMod.MOD_ID, value = Dist.CLIENT)
 public final class VisualCheck {
-    private static final String[] IDS = {"grandma2_ultra_light", "grandma2_light", "grandma2_full_size",
+    private static final boolean RACK = RackUnitGameTests.RACKWORKS;
+    private static final String[] IDS = System.getProperty("sce.consoles") != null ? System.getProperty("sce.consoles").split(",")
+            : RACK ? new String[] {"rack_front", "rack_rear", "rack_side"} : new String[] {"grandma2_ultra_light", "grandma2_light", "grandma2_full_size",
             "grandma3_light", "grandma3_full_size", "grandma3_compact_xt", "grandma1_light"};
     private static int ticks = -1;
 
@@ -57,13 +63,20 @@ public final class VisualCheck {
             return;
         }
         ticks++;
-        int shots = IDS.length * 2;
+        if (mc.screen != null) {
+            mc.setScreen(null); // RackWorks greets a new world with its audio setup
+        }
+        int shots = RACK ? IDS.length : IDS.length * 2;
         if (ticks == 20) {
             mc.getSingleplayerServer().execute(() -> {
                 ServerLevel level = mc.getSingleplayerServer().overworld();
                 level.setDayTime(6000);
                 for (int i = 0; i < shots; i++) {
-                    place(level, i);
+                    if (RACK) {
+                        placeRack(level, i);
+                    } else {
+                        place(level, i);
+                    }
                 }
             });
         }
@@ -73,9 +86,10 @@ public final class VisualCheck {
             if (t % 30 == 0) {
                 BlockPos p = pos(i);
                 mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().get(0)
-                        .connection.teleport(p.getX() - 0.5, p.getY() + 0.1, p.getZ() - 1.9, 0, 42));
+                        .connection.teleport(p.getX() + (RACK ? (i == 2 ? -0.9 : 0.5) : -0.5), p.getY() + (RACK ? -0.7 : 0.1),
+                                p.getZ() - (RACK ? (i == 2 ? 0.7 : 0.95) : 1.9), i == 2 && RACK ? -45 : 0, RACK ? 5 : 42));
             } else if (t % 30 == 25) {
-                Screenshot.grab(mc.gameDirectory, IDS[i / 2] + (i % 2 == 0 ? "" : "_open") + ".png", mc.getMainRenderTarget(), c -> { });
+                Screenshot.grab(mc.gameDirectory, (RACK ? IDS[i] : IDS[i / 2] + (i % 2 == 0 ? "" : "_open")) + ".png", mc.getMainRenderTarget(), c -> { });
             }
         } else if (t > 0) {
             mc.stop();
@@ -100,5 +114,28 @@ public final class VisualCheck {
         }
         level.setBlock(left, state, 3);
         block.setPlacedBy(level, left, state, null, ItemStack.EMPTY);
+    }
+
+    /** The tallest RackWorks rack, filled with this mod's rack units from the bottom up. */
+    private static void placeRack(ServerLevel level, int i) {
+        var block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("rackworks", "rack_server20_open"));
+        BlockPos pos = pos(i);
+        BlockState state = block.defaultBlockState()
+                .setValue(WideConsoleBlock.FACING, i == 1 ? Direction.SOUTH : Direction.NORTH);
+        for (var property : state.getProperties()) {
+            if (i == 1 && property.getName().contains("rear") && property instanceof BooleanProperty open) {
+                state = state.setValue(open, true);
+            }
+        }
+        level.setBlock(pos, state, 3);
+        block.setPlacedBy(level, pos, state, null, ItemStack.EMPTY);
+        var rack = level.getBlockEntity(pos);
+        int slot = 0;
+        for (var model : RackUnitGameTests.units()) {
+            if (slot + model.rack().units() <= 20) {
+                RackUnitGameTests.call(rack, "install", new Class<?>[] {ItemStack.class, int.class}, RackUnitGameTests.stack(model), slot);
+                slot += model.rack().units();
+            }
+        }
     }
 }

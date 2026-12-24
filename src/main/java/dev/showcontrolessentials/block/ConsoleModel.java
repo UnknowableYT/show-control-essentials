@@ -1,5 +1,7 @@
 package dev.showcontrolessentials.block;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.List;
 
 /**
@@ -9,7 +11,7 @@ import java.util.List;
  * measured from the centre of the console.</p>
  */
 public enum ConsoleModel {
-    GRANDMA1_FULL_SIZE("grandma1_full_size", 3, new double[][] {
+    GRANDMA1_FULL_SIZE("grandma1_full_size", 3, null, new double[][] {
             {-1.3812, 0.028, -0.7806, -0.505, 0.1603, -0.5997},
             {-1.398, 0.028, -0.5997, 1.3404, 0.1715, -0.4189},
             {-1.398, 0.028, -0.4189, 1.398, 0.1827, -0.2381},
@@ -21,7 +23,7 @@ public enum ConsoleModel {
             {-1.1352, 0.028, 0.5177, 1.3197, 0.3504, 0.6491},
             {-1.0476, 0.028, 0.6491, 1.3076, 0.3868, 0.7806}
     }),
-    GRANDMA1_LIGHT("grandma1_light", 2, new double[][] {
+    GRANDMA1_LIGHT("grandma1_light", 2, null, new double[][] {
             {-0.8504, 0.028, -0.5942, 0.8224, 0.1438, -0.4244},
             {-0.8504, 0.028, -0.4244, 0.8504, 0.1664, -0.2546},
             {-0.8504, 0.028, -0.2546, 0.8504, 0.1891, -0.0849},
@@ -30,7 +32,7 @@ public enum ConsoleModel {
             {-0.8504, 0.028, 0.2546, 0.8504, 0.257, 0.4244},
             {-0.8504, 0.028, 0.4244, 0.8504, 0.2796, 0.5942}
     }),
-    GRANDMA1_ULTRA_LIGHT("grandma1_ultra_light", 2, new double[][] {
+    GRANDMA1_ULTRA_LIGHT("grandma1_ultra_light", 2, null, new double[][] {
             {-0.7398, 0.028, -0.5708, 0.7154, 0.1761, -0.4078},
             {-0.7398, 0.028, -0.4078, 0.7398, 0.2077, -0.2447},
             {-0.7398, 0.028, -0.2447, 0.7398, 0.2393, -0.0815},
@@ -39,7 +41,7 @@ public enum ConsoleModel {
             {-0.7398, 0.028, 0.2447, 0.7398, 0.3342, 0.4078},
             {-0.7398, 0.028, 0.4078, 0.7398, 0.3658, 0.5708}
     }),
-    GRANDMA1_MICRO("grandma1_micro", 2, new double[][] {
+    GRANDMA1_MICRO("grandma1_micro", 2, null, new double[][] {
             {-0.5592, 0.028, -0.5068, 0.5592, 0.1578, -0.362},
             {-0.5592, 0.028, -0.362, 0.5592, 0.1897, -0.2172},
             {-0.5592, 0.028, -0.2172, 0.5592, 0.2217, -0.0724},
@@ -48,7 +50,7 @@ public enum ConsoleModel {
             {-0.5592, 0.028, 0.2172, 0.5592, 0.3175, 0.362},
             {-0.5592, 0.028, 0.362, 0.5592, 0.3495, 0.5068}
     }),
-    GRANDMA1_PICO("grandma1_pico", 2, new double[][] {
+    GRANDMA1_PICO("grandma1_pico", 2, null, new double[][] {
             {-0.5592, 0.028, -0.5068, 0.5394, 0.1578, -0.362},
             {-0.5592, 0.028, -0.362, 0.5592, 0.1897, -0.2172},
             {-0.5592, 0.028, -0.2172, 0.5592, 0.2217, -0.0724},
@@ -57,13 +59,13 @@ public enum ConsoleModel {
             {-0.5592, 0.028, 0.2172, 0.5592, 0.3175, 0.362},
             {-0.5592, 0.028, 0.362, 0.5592, 0.3495, 0.5068}
     }),
-    GRANDMA1_REPLAY_UNIT("grandma1_replay_unit", 2, new double[][] {
-            {-0.5126, 0.007, -0.4916, 0.5126, 0.3052, 0.501},
-            {-0.5615, 0.0023, -0.501, 0.5615, 0.3076, -0.4916},
-            {0.4916, 0.0186, -0.5942, 0.5196, 0.2889, -0.5662},
-            {-0.5196, 0.0186, -0.5942, -0.4916, 0.2889, -0.5662}
+    GRANDMA1_REPLAY_UNIT("grandma1_replay_unit", 1, new Rack(3, 0.2651, 0.078, 0.93), new double[][] {
+            {-0.44, 0.006, -0.422, 0.44, 0.262, 0.43},
+            {-0.482, 0.002, -0.43, 0.482, 0.264, -0.422},
+            {0.422, 0.016, -0.51, 0.446, 0.248, -0.486},
+            {-0.446, 0.016, -0.51, -0.422, 0.248, -0.486}
     }),
-    GRANDMA2_FULL_SIZE("grandma2_full_size", 3, new double[][] {
+    GRANDMA2_FULL_SIZE("grandma2_full_size", 3, null, new double[][] {
             {-1.4959, 0.1445, -0.5033, 1.4959, 0.2926, -0.3872},
             {-1.4959, 0.164, -0.3872, 1.4959, 0.3104, -0.2711},
             {-1.4959, 0.1836, -0.2711, 1.4959, 0.3281, -0.155},
@@ -125,7 +127,7 @@ public enum ConsoleModel {
                     {-0.3388, 0.205, -0.7782, -0.2922, 0.2516, -0.5033},
                     {-1.2466, 0.205, -0.7782, -1.2, 0.2516, -0.5033}
             })),
-    GRANDMA2_LIGHT("grandma2_light", 3, new double[][] {
+    GRANDMA2_LIGHT("grandma2_light", 3, null, new double[][] {
             {-1.0893, 0.1445, -0.5033, 1.0893, 0.2926, -0.3872},
             {-1.0893, 0.164, -0.3872, 1.0893, 0.3104, -0.2711},
             {-1.0893, 0.1836, -0.2711, 1.0893, 0.3281, -0.155},
@@ -174,7 +176,7 @@ public enum ConsoleModel {
                     {0.0678, 0.205, -0.7782, 0.1144, 0.2516, -0.5033},
                     {-0.84, 0.205, -0.7782, -0.7934, 0.2516, -0.5033}
             })),
-    GRANDMA2_ULTRA_LIGHT("grandma2_ultra_light", 3, new double[][] {
+    GRANDMA2_ULTRA_LIGHT("grandma2_ultra_light", 3, null, new double[][] {
             {-1.0893, 0.1445, -0.5033, 1.0893, 0.2926, -0.3872},
             {-1.0893, 0.164, -0.3872, 1.0893, 0.3104, -0.2711},
             {-1.0893, 0.1836, -0.2711, 1.0893, 0.3281, -0.155},
@@ -200,13 +202,13 @@ public enum ConsoleModel {
             {-1.0893, 0.5977, 0.3691, 1.0893, 0.7845, 0.4432},
             {-1.0893, 0.68, 0.4432, 1.0893, 0.8091, 0.5173}
     }),
-    GRANDMA2_REPLAY_UNIT("grandma2_replay_unit", 2, new double[][] {
-            {-0.5126, 0.007, -0.5091, 0.5126, 0.3006, 0.5184},
-            {-0.565, 0.0023, -0.5184, 0.565, 0.3029, -0.5091},
-            {0.4951, 0.0186, -0.6116, 0.5231, 0.2843, -0.5837},
-            {-0.5231, 0.0186, -0.6116, -0.4951, 0.2843, -0.5837}
+    GRANDMA2_REPLAY_UNIT("grandma2_replay_unit", 1, new Rack(3, 0.2651, 0.063, 0.945), new double[][] {
+            {-0.44, 0.006, -0.437, 0.44, 0.258, 0.445},
+            {-0.482, 0.002, -0.445, 0.482, 0.26, -0.437},
+            {0.422, 0.016, -0.525, 0.446, 0.244, -0.501},
+            {-0.446, 0.016, -0.525, -0.422, 0.244, -0.501}
     }),
-    GRANDMA2_FADER_WING("grandma2_fader_wing", 1, new double[][] {
+    GRANDMA2_FADER_WING("grandma2_fader_wing", 1, null, new double[][] {
             {-0.4951, 0.028, -0.4276, 0.4951, 0.2272, -0.285},
             {-0.4951, 0.028, -0.285, 0.4951, 0.247, -0.1425},
             {-0.4951, 0.028, -0.1425, 0.4951, 0.2726, 0.0},
@@ -214,7 +216,7 @@ public enum ConsoleModel {
             {-0.4951, 0.028, 0.1425, 0.4951, 0.3239, 0.285},
             {-0.4951, 0.028, 0.285, 0.4951, 0.3495, 0.4276}
     }),
-    GRANDMA2_ONPC_COMMAND_WING("grandma2_onpc_command_wing", 2, new double[][] {
+    GRANDMA2_ONPC_COMMAND_WING("grandma2_onpc_command_wing", 2, null, new double[][] {
             {-0.6291, 0.028, -0.466, 0.6291, 0.1275, -0.3107},
             {-0.6291, 0.028, -0.3107, 0.6291, 0.139, -0.1553},
             {-0.6291, 0.028, -0.1553, 0.6291, 0.148, 0.0},
@@ -222,7 +224,7 @@ public enum ConsoleModel {
             {-0.6291, 0.028, 0.1553, 0.6291, 0.1658, 0.3107},
             {-0.6291, 0.028, 0.3107, 0.6291, 0.1748, 0.466}
     }),
-    GRANDMA2_ONPC_FADER_WING("grandma2_onpc_fader_wing", 1, new double[][] {
+    GRANDMA2_ONPC_FADER_WING("grandma2_onpc_fader_wing", 1, null, new double[][] {
             {-0.4252, 0.028, -0.4602, 0.4252, 0.121, -0.3068},
             {-0.4252, 0.028, -0.3068, 0.4252, 0.132, -0.1534},
             {-0.4252, 0.028, -0.1534, 0.4252, 0.1398, 0.0},
@@ -230,7 +232,7 @@ public enum ConsoleModel {
             {-0.4252, 0.028, 0.1534, 0.4252, 0.1553, 0.3068},
             {-0.4252, 0.028, 0.3068, 0.4252, 0.1631, 0.4602}
     }),
-    GRANDMA3_FULL_SIZE("grandma3_full_size", 3, new double[][] {
+    GRANDMA3_FULL_SIZE("grandma3_full_size", 3, null, new double[][] {
             {-1.4131, 0.0326, -0.4241, 1.4131, 0.2121, -0.2241},
             {-1.4131, 0.0326, -0.2241, 1.4131, 0.2331, -0.0242},
             {-1.4131, 0.0326, -0.0242, 1.4131, 0.2541, 0.1757},
@@ -276,7 +278,7 @@ public enum ConsoleModel {
                     {0.0466, 0.1305, -0.6734, 0.0746, 0.1678, -0.4241},
                     {-1.0135, 0.1305, -0.6734, -0.9856, 0.1678, -0.4241}
             })),
-    GRANDMA3_FULL_SIZE_CRV("grandma3_full_size_crv", 3, new double[][] {
+    GRANDMA3_FULL_SIZE_CRV("grandma3_full_size_crv", 3, null, new double[][] {
             {-1.4131, 0.0326, -0.3716, 1.4131, 0.2121, -0.1717},
             {-1.4131, 0.0326, -0.1717, 1.4131, 0.2331, 0.0282},
             {-1.4131, 0.0326, 0.0282, 1.4131, 0.2541, 0.2281},
@@ -310,7 +312,7 @@ public enum ConsoleModel {
                     {0.0466, 0.1305, -0.6209, 0.0746, 0.1678, -0.3716},
                     {-1.0135, 0.1305, -0.6209, -0.9856, 0.1678, -0.3716}
             })),
-    GRANDMA3_LIGHT("grandma3_light", 2, new double[][] {
+    GRANDMA3_LIGHT("grandma3_light", 2, null, new double[][] {
             {-0.9448, 0.0326, -0.4241, 0.9448, 0.2121, -0.2241},
             {-0.9448, 0.0326, -0.2241, 0.9448, 0.2331, -0.0242},
             {-0.9448, 0.0326, -0.0242, 0.9448, 0.2541, 0.1757},
@@ -353,7 +355,7 @@ public enum ConsoleModel {
                     {0.5149, 0.1305, -0.6734, 0.5429, 0.1678, -0.4241},
                     {-0.5452, 0.1305, -0.6734, -0.5173, 0.1678, -0.4241}
             })),
-    GRANDMA3_LIGHT_CRV("grandma3_light_crv", 2, new double[][] {
+    GRANDMA3_LIGHT_CRV("grandma3_light_crv", 2, null, new double[][] {
             {-0.9448, 0.0326, -0.3716, 0.9448, 0.2121, -0.1717},
             {-0.9448, 0.0326, -0.1717, 0.9448, 0.2331, 0.0282},
             {-0.9448, 0.0326, 0.0282, 0.9448, 0.2541, 0.2281},
@@ -384,7 +386,7 @@ public enum ConsoleModel {
                     {0.5149, 0.1305, -0.6209, 0.5429, 0.1678, -0.3716},
                     {-0.5452, 0.1305, -0.6209, -0.5173, 0.1678, -0.3716}
             })),
-    GRANDMA3_COMPACT_XT("grandma3_compact_xt", 2, new double[][] {
+    GRANDMA3_COMPACT_XT("grandma3_compact_xt", 2, null, new double[][] {
             {-0.9378, 0.0326, -0.5685, 0.9378, 0.1924, -0.3788},
             {-0.9378, 0.0326, -0.3788, 0.9378, 0.2124, -0.189},
             {-0.9378, 0.0326, -0.189, 0.9378, 0.2323, 0.0008},
@@ -406,7 +408,7 @@ public enum ConsoleModel {
             {-0.9844, 0.1025, 0.3192, -0.9425, 0.4347, 0.3949},
             {-0.9844, 0.1976, 0.3949, -0.9425, 0.4567, 0.4707}
     }),
-    GRANDMA3_COMPACT("grandma3_compact", 2, new double[][] {
+    GRANDMA3_COMPACT("grandma3_compact", 2, null, new double[][] {
             {-0.7235, 0.0326, -0.5685, 0.7235, 0.1924, -0.3788},
             {-0.7235, 0.0326, -0.3788, 0.7235, 0.2124, -0.189},
             {-0.7235, 0.0326, -0.189, 0.7235, 0.2323, 0.0008},
@@ -428,7 +430,7 @@ public enum ConsoleModel {
             {-0.7701, 0.1025, 0.3192, -0.7281, 0.4347, 0.3949},
             {-0.7701, 0.1976, 0.3949, -0.7281, 0.4567, 0.4707}
     }),
-    GRANDMA3_EXTENSION("grandma3_extension", 1, new double[][] {
+    GRANDMA3_EXTENSION("grandma3_extension", 1, null, new double[][] {
             {-0.4765, 0.0326, -0.5907, 0.4765, 0.1937, -0.3469},
             {-0.4765, 0.0326, -0.3469, 0.4765, 0.2193, -0.1032},
             {-0.4765, 0.0326, -0.1032, 0.4765, 0.2449, 0.1405},
@@ -442,11 +444,11 @@ public enum ConsoleModel {
             {-0.4765, 0.2703, 0.5047, 0.4765, 0.4008, 0.5663},
             {-0.4765, 0.2703, 0.5663, 0.4765, 0.4008, 0.6279}
     }),
-    GRANDMA3_REPLAY_UNIT("grandma3_replay_unit", 2, new double[][] {
-            {-0.5126, 0.007, -0.4241, 0.5126, 0.2027, 0.4334},
-            {-0.5615, 0.0023, -0.4334, 0.5615, 0.205, -0.4241}
+    GRANDMA3_REPLAY_UNIT("grandma3_replay_unit", 1, new Rack(2, 0.1762, 0.136, 0.872), new double[][] {
+            {-0.44, 0.006, -0.364, 0.44, 0.174, 0.372},
+            {-0.482, 0.002, -0.372, 0.482, 0.176, -0.364}
     }),
-    GRANDMA3_ONPC_COMMAND_WING_XT("grandma3_onpc_command_wing_xt", 2, new double[][] {
+    GRANDMA3_ONPC_COMMAND_WING_XT("grandma3_onpc_command_wing_xt", 2, null, new double[][] {
             {-0.7223, 0.028, -0.4975, 0.7223, 0.1942, -0.3316},
             {-0.7223, 0.028, -0.3316, 0.7223, 0.2081, -0.1658},
             {-0.7223, 0.028, -0.1658, 0.7223, 0.2214, 0.0},
@@ -454,7 +456,7 @@ public enum ConsoleModel {
             {-0.7223, 0.028, 0.1658, 0.7223, 0.2478, 0.3316},
             {-0.7223, 0.028, 0.3316, 0.7223, 0.261, 0.4975}
     }),
-    GRANDMA3_ONPC_COMMAND_WING("grandma3_onpc_command_wing", 2, new double[][] {
+    GRANDMA3_ONPC_COMMAND_WING("grandma3_onpc_command_wing", 2, null, new double[][] {
             {-0.7223, 0.028, -0.4975, 0.7223, 0.1709, -0.3316},
             {-0.7223, 0.028, -0.3316, 0.7223, 0.1848, -0.1658},
             {-0.7223, 0.028, -0.1658, 0.7223, 0.198, 0.0},
@@ -462,7 +464,7 @@ public enum ConsoleModel {
             {-0.7223, 0.028, 0.1658, 0.7223, 0.2245, 0.3316},
             {-0.7223, 0.028, 0.3316, 0.7223, 0.2377, 0.4975}
     }),
-    GRANDMA3_ONPC_FADER_WING("grandma3_onpc_fader_wing", 1, new double[][] {
+    GRANDMA3_ONPC_FADER_WING("grandma3_onpc_fader_wing", 1, null, new double[][] {
             {-0.2796, 0.028, -0.4975, 0.2796, 0.1709, -0.3316},
             {-0.2796, 0.028, -0.3316, 0.2796, 0.1848, -0.1658},
             {-0.2796, 0.028, -0.1658, 0.2796, 0.198, 0.0},
@@ -470,19 +472,44 @@ public enum ConsoleModel {
             {-0.2796, 0.028, 0.1658, 0.2796, 0.2245, 0.3316},
             {-0.2796, 0.028, 0.3316, 0.2796, 0.2377, 0.4975}
     }),
-    GRANDMA3_ONPC_RACK_UNIT("grandma3_onpc_rack_unit", 2, new double[][] {
-            {-0.5126, 0.007, -0.2808, 0.5126, 0.2027, 0.2901},
-            {-0.5615, 0.0023, -0.2901, 0.5615, 0.205, -0.2808}
+    GRANDMA3_ONPC_RACK_UNIT("grandma3_onpc_rack_unit", 1, new Rack(2, 0.1762, 0.259, 0.749), new double[][] {
+            {-0.44, 0.006, -0.241, 0.44, 0.174, 0.249},
+            {-0.482, 0.002, -0.249, 0.482, 0.176, -0.241}
+    }),
+    MA_NSP("ma_nsp", 1, new Rack(1, 0.0873, 0.328, 0.68), new double[][] {
+            {-0.44, 0.006, -0.172, 0.44, 0.085, 0.18},
+            {-0.482, 0.002, -0.18, 0.482, 0.087, -0.172}
+    }),
+    MA_NPU("ma_npu", 1, new Rack(3, 0.2651, 0.176, 0.832), new double[][] {
+            {-0.44, 0.006, -0.324, 0.44, 0.261, 0.332},
+            {-0.482, 0.002, -0.332, 0.482, 0.263, -0.324},
+            {0.422, 0.016, -0.412, 0.446, 0.247, -0.388},
+            {-0.446, 0.016, -0.412, -0.422, 0.247, -0.388}
+    }),
+    GRANDMA3_PROCESSING_UNIT_M("grandma3_processing_unit_m", 1, new Rack(2, 0.1762, 0.136, 0.872), new double[][] {
+            {-0.44, 0.006, -0.364, 0.44, 0.174, 0.372},
+            {-0.482, 0.002, -0.372, 0.482, 0.176, -0.364}
+    }),
+    GRANDMA3_PROCESSING_UNIT_L("grandma3_processing_unit_l", 1, new Rack(2, 0.1762, 0.136, 0.872), new double[][] {
+            {-0.44, 0.006, -0.364, 0.44, 0.174, 0.372},
+            {-0.482, 0.002, -0.372, 0.482, 0.176, -0.364}
+    }),
+    GRANDMA3_PROCESSING_UNIT_XL("grandma3_processing_unit_xl", 1, new Rack(2, 0.1762, 0.136, 0.872), new double[][] {
+            {-0.44, 0.006, -0.364, 0.44, 0.174, 0.372},
+            {-0.482, 0.002, -0.372, 0.482, 0.176, -0.364}
     });
 
     private final String id;
     private final int parts;
+    @Nullable
+    private final Rack rack;
     private final double[][] boxes;
     private final List<Drawer> drawers;
 
-    ConsoleModel(String id, int parts, double[][] boxes, Drawer... drawers) {
+    ConsoleModel(String id, int parts, @Nullable Rack rack, double[][] boxes, Drawer... drawers) {
         this.id = id;
         this.parts = parts;
+        this.rack = rack;
         this.boxes = boxes;
         this.drawers = List.of(drawers);
     }
@@ -494,6 +521,12 @@ public enum ConsoleModel {
     /** How many blocks wide the console is (1, 2 or 3); wider ones are built from that many parts. */
     public int parts() {
         return parts;
+    }
+
+    /** Where it sits in a 19-inch rack, or null when it is not a rack unit. */
+    @Nullable
+    public Rack rack() {
+        return rack;
     }
 
     /** Hitboxes of everything but the drawers. */
@@ -508,5 +541,12 @@ public enum ConsoleModel {
 
     /** A drawer lying between x0 and x1, with its hitboxes when shut and when open. */
     public record Drawer(double x0, double x1, double[][] closed, double[][] open) {
+    }
+
+    /**
+     * A rack unit, one block wide at RackWorks' scale: its height in units and in blocks, and the z of the
+     * back of its ears and of its rear, facing north.
+     */
+    public record Rack(int units, double height, double mountZ, double rearZ) {
     }
 }

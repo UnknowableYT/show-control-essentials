@@ -12,13 +12,6 @@
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
-        },
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "showcontrolessentials:grandma3_onpc_rack_unit",
-          "properties": {
-            "part": "left"
-          }
         }
       ]
     }

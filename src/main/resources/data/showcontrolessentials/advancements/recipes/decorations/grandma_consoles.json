@@ -45,7 +45,12 @@
       "showcontrolessentials:grandma3_onpc_command_wing_xt",
       "showcontrolessentials:grandma3_onpc_command_wing",
       "showcontrolessentials:grandma3_onpc_fader_wing",
-      "showcontrolessentials:grandma3_onpc_rack_unit"
+      "showcontrolessentials:grandma3_onpc_rack_unit",
+      "showcontrolessentials:ma_nsp",
+      "showcontrolessentials:ma_npu",
+      "showcontrolessentials:grandma3_processing_unit_m",
+      "showcontrolessentials:grandma3_processing_unit_l",
+      "showcontrolessentials:grandma3_processing_unit_xl"
     ]
   }
 }

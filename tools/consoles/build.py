@@ -6,7 +6,7 @@ tag, language entries and ConsoleModel.java (names and hitboxes). Needs Pillow a
 import json
 import os
 
-from lib import MM, render
+from lib import render
 from models import BUILDERS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -14,6 +14,7 @@ RES = os.path.join(ROOT, "src", "main", "resources")
 MOD = "showcontrolessentials"
 ASSETS, DATA = os.path.join(RES, "assets", MOD), os.path.join(RES, "data", MOD)
 JAVA = os.path.join(ROOT, "src", "main", "java", "dev", "showcontrolessentials", "block", "ConsoleModel.java")
+GENERATED = ("grandma", "ma_")  # what the ids of generated blocks start with
 NAMES = {2: ("left", "right"), 3: ("left", "center", "right")}  # parts as the operator sees them
 
 
@@ -69,9 +70,9 @@ def item_json(c):
 
 def shape_boxes(c, layer=None):
     """Hitboxes in block units relative to the console centre, x mirrored like the model."""
-    out = []
+    out, mm = [], c.mm
     for u0, u1, v0, v1, w0, w1 in c.layer_boxes.get(layer, []):
-        b = (-(u1 - c.W / 2) / MM, v0 / MM, (w0 - c.D / 2) / MM, -(u0 - c.W / 2) / MM, v1 / MM, (w1 - c.D / 2) / MM)
+        b = (-(u1 - c.W / 2) / mm, v0 / mm, (w0 - c.D / 2) / mm, -(u0 - c.W / 2) / mm, v1 / mm, (w1 - c.D / 2) / mm)
         out.append(tuple(round(x, 4) + 0.0 for x in b))
     return out
 
@@ -144,7 +145,7 @@ def main():
             DATA, "loot_tables", "blocks", c.id + ".json")
         dump({"type": "minecraft:stonecutting", "ingredient": {"item": "minecraft:iron_block"},
               "result": "%s:%s" % (MOD, c.id), "count": 1}, DATA, "recipes", c.id + ".json")
-        print("%-32s %5d quads  texture %s x%.2f  %.3f x %.3f blocks" % (c.id, quads, c.tex, c.tex_scale, c.W / MM, c.D / MM))
+        print("%-32s %5d quads  texture %s x%.2f  %.3f x %.3f blocks" % (c.id, quads, c.tex, c.tex_scale, c.W / c.mm, c.D / c.mm))
 
     with open(path(ASSETS, "models", "block", "console", "console.mtl"), "w", newline="\n") as o:
         o.write("# body follows the world light, glow (screens, LEDs) is always lit\n"
@@ -160,34 +161,48 @@ def main():
     tag = os.path.join(RES, "data", "minecraft", "tags", "blocks", "mineable", "pickaxe.json")
     t = json.load(open(tag, encoding="utf-8"))
     ids = ["%s:%s" % (MOD, c.id) for c in cons]
-    t["values"] = [v for v in t["values"] if not v.startswith(MOD + ":grandma")] + ids
+    t["values"] = [v for v in t["values"] if not v.startswith(tuple(MOD + ":" + g for g in GENERATED))] + ids
     dump(t, tag)
 
     lang = os.path.join(ASSETS, "lang", "en_us.json")
     old = json.load(open(lang, encoding="utf-8"))
     new = {}
     for k, v in old.items():
-        if k.startswith("block.%s.grandma" % MOD):
+        if k.startswith(tuple("block.%s.%s" % (MOD, g) for g in GENERATED)) or ".rackworks." in k:
             continue
         new[k] = v
         if k == "block.%s.midi_button" % MOD:
             new.update({"block.%s.%s" % (MOD, c.id): c.name for c in cons})
+    for c in cons:  # RackWorks looks its gear up under its own keys
+        if c.rack:
+            new["block.rackworks." + c.id] = c.name
+            new["tooltip.rackworks.%s.1" % c.id] = "%dU rack unit, fits every RackWorks rack" % c.rack[0]
+            new["tooltip.rackworks.%s.2" % c.id] = "Decorative: its sockets do not work"
     dump(new, lang)
 
     def java_boxes(boxes, indent):
         return "new double[][] {\n%s\n%s}" % (
             ",\n".join(indent + "        {%s}" % ", ".join("%s" % x for x in b) for b in boxes), indent)
 
+    def rack_java(c):
+        if not c.rack:
+            return "null"
+        units, back = c.rack
+        z = lambda w: round(0.5 + (w - c.D / 2) / c.mm, 5)
+        return "new Rack(%d, %s, %s, %s)" % (units, round((units * 44.45 - .8) / c.mm, 5), z(back), z(c.D))
+
     rows = []
     for c in cons:
-        args = ['"%s"' % c.id, "%d" % c.parts, java_boxes(shape_boxes(c), "    ")]
+        args = ['"%s"' % c.id, "%d" % c.parts, rack_java(c), java_boxes(shape_boxes(c), "    ")]
         for d, (u0, u1) in enumerate(c.drawers):
             args.append("\n            new Drawer(%s, %s, %s,\n            %s)" % (
-                round((c.W / 2 - u1) / MM, 4), round((c.W / 2 - u0) / MM, 4),
+                round((c.W / 2 - u1) / c.mm, 4), round((c.W / 2 - u0) / c.mm, 4),
                 java_boxes(shape_boxes(c, (d, False)), "            "), java_boxes(shape_boxes(c, (d, True)), "            ")))
         rows.append("    %s(%s)" % (c.id.upper(), ", ".join(args).replace(", \n", ",\n")))
     with open(path(JAVA), "w", newline="\n") as o:
         o.write("""package dev.showcontrolessentials.block;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -202,12 +217,15 @@ public enum ConsoleModel {
 
     private final String id;
     private final int parts;
+    @Nullable
+    private final Rack rack;
     private final double[][] boxes;
     private final List<Drawer> drawers;
 
-    ConsoleModel(String id, int parts, double[][] boxes, Drawer... drawers) {
+    ConsoleModel(String id, int parts, @Nullable Rack rack, double[][] boxes, Drawer... drawers) {
         this.id = id;
         this.parts = parts;
+        this.rack = rack;
         this.boxes = boxes;
         this.drawers = List.of(drawers);
     }
@@ -219,6 +237,12 @@ public enum ConsoleModel {
     /** How many blocks wide the console is (1, 2 or 3); wider ones are built from that many parts. */
     public int parts() {
         return parts;
+    }
+
+    /** Where it sits in a 19-inch rack, or null when it is not a rack unit. */
+    @Nullable
+    public Rack rack() {
+        return rack;
     }
 
     /** Hitboxes of everything but the drawers. */
@@ -233,6 +257,13 @@ public enum ConsoleModel {
 
     /** A drawer lying between x0 and x1, with its hitboxes when shut and when open. */
     public record Drawer(double x0, double x1, double[][] closed, double[][] open) {
+    }
+
+    /**
+     * A rack unit, one block wide at RackWorks' scale: its height in units and in blocks, and the z of the
+     * back of its ears and of its rear, facing north.
+     */
+    public record Rack(int units, double height, double mountZ, double rearZ) {
     }
 }
 """ % ",\n".join(rows))
