@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "showcontrolessentials:block/console/grandma1_micro"
+    },
+    "facing=east": {
+      "model": "showcontrolessentials:block/console/grandma1_micro",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "showcontrolessentials:block/console/grandma1_micro",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "showcontrolessentials:block/console/grandma1_micro",
+      "y": 270
+    }
+  }
+}

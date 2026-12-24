@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "showcontrolessentials:grandma3_full_size_crv"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "showcontrolessentials:grandma3_full_size_crv",
+          "properties": {
+            "part": "left"
+          }
+        }
+      ]
+    }
+  ]
+}

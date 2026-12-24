@@ -1,7 +1,10 @@
 package dev.showcontrolessentials.registry;
 
 import dev.showcontrolessentials.MidiInterfaceMod;
+import dev.showcontrolessentials.block.ConsoleBlock;
+import dev.showcontrolessentials.block.ConsoleModel;
 import dev.showcontrolessentials.block.MidiInterfaceBlock;
+import dev.showcontrolessentials.block.WideConsoleBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -9,6 +12,10 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
 
 public final class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS =
@@ -26,7 +33,20 @@ public final class ModBlocks {
     public static final RegistryObject<Item> MIDI_BUTTON_ITEM =
             ITEMS.register("midi_button", () -> new BlockItem(MIDI_BUTTON.get(), new Item.Properties()));
 
+    /** Decorative consoles, in creative tab order. */
+    public static final Map<ConsoleModel, RegistryObject<Item>> CONSOLE_ITEMS = registerConsoles();
+
     private ModBlocks() {
+    }
+
+    private static Map<ConsoleModel, RegistryObject<Item>> registerConsoles() {
+        Map<ConsoleModel, RegistryObject<Item>> items = new EnumMap<>(ConsoleModel.class);
+        for (ConsoleModel model : ConsoleModel.values()) {
+            RegistryObject<Block> block = BLOCKS.register(model.id(),
+                    () -> model.wide() ? new WideConsoleBlock(model) : new ConsoleBlock(model));
+            items.put(model, ITEMS.register(model.id(), () -> new BlockItem(block.get(), new Item.Properties())));
+        }
+        return Collections.unmodifiableMap(items);
     }
 
     public static void register(IEventBus bus) {
