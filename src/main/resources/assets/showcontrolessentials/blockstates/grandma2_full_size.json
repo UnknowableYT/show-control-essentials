@@ -1,34 +1,551 @@
 {
-  "variants": {
-    "facing=north,part=left": {
-      "model": "showcontrolessentials:block/console/grandma2_full_size_left"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left"
+      }
     },
-    "facing=north,part=right": {
-      "model": "showcontrolessentials:block/console/grandma2_full_size_right"
+    {
+      "when": {
+        "facing": "north",
+        "part": "left",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_1_closed"
+      }
     },
-    "facing=east,part=left": {
-      "model": "showcontrolessentials:block/console/grandma2_full_size_left",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "part": "left",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_1_open"
+      }
     },
-    "facing=east,part=right": {
-      "model": "showcontrolessentials:block/console/grandma2_full_size_right",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "part": "left",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_2_closed"
+      }
     },
-    "facing=south,part=left": {
-      "model": "showcontrolessentials:block/console/grandma2_full_size_left",
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "part": "left",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_2_open"
+      }
     },
-    "facing=south,part=right": {
-      "model": "showcontrolessentials:block/console/grandma2_full_size_right",
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "part": "center"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center"
+      }
     },
-    "facing=west,part=left": {
-      "model": "showcontrolessentials:block/console/grandma2_full_size_left",
-      "y": 270
+    {
+      "when": {
+        "facing": "north",
+        "part": "center",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_2_closed"
+      }
     },
-    "facing=west,part=right": {
-      "model": "showcontrolessentials:block/console/grandma2_full_size_right",
-      "y": 270
+    {
+      "when": {
+        "facing": "north",
+        "part": "center",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_2_open"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "center",
+        "drawer_3": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_3_closed"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "center",
+        "drawer_3": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_3_open"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "right",
+        "drawer_3": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right_drawer_3_closed"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "right",
+        "drawer_3": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right_drawer_3_open"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "left",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_1_closed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "left",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_1_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "left",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_2_closed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "left",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_2_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_2_closed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_2_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center",
+        "drawer_3": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_3_closed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "center",
+        "drawer_3": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_3_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "right",
+        "drawer_3": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right_drawer_3_closed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "right",
+        "drawer_3": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right_drawer_3_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "left",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_1_closed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "left",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_1_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "left",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_2_closed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "left",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_2_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_2_closed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_2_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center",
+        "drawer_3": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_3_closed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "center",
+        "drawer_3": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_3_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "right",
+        "drawer_3": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right_drawer_3_closed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "right",
+        "drawer_3": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right_drawer_3_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "left"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "left",
+        "drawer_1": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_1_closed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "left",
+        "drawer_1": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_1_open",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "left",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_2_closed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "left",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_left_drawer_2_open",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center",
+        "drawer_2": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_2_closed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center",
+        "drawer_2": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_2_open",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center",
+        "drawer_3": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_3_closed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "center",
+        "drawer_3": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_center_drawer_3_open",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "right"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "right",
+        "drawer_3": "false"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right_drawer_3_closed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "right",
+        "drawer_3": "true"
+      },
+      "apply": {
+        "model": "showcontrolessentials:block/console/grandma2_full_size_right_drawer_3_open",
+        "y": 270
+      }
     }
-  }
+  ]
 }

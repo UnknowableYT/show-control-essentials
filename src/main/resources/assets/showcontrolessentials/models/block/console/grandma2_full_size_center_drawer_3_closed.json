@@ -1,0 +1,14 @@
+{
+  "loader": "forge:obj",
+  "model": "showcontrolessentials:models/block/console/grandma2_full_size_center_drawer_3_closed.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "shade_quads": true,
+  "emissive_ambient": true,
+  "ambientocclusion": false,
+  "render_type": "minecraft:solid",
+  "textures": {
+    "tex": "showcontrolessentials:block/console/grandma2_full_size",
+    "particle": "showcontrolessentials:block/console/grandma2_full_size"
+  }
+}

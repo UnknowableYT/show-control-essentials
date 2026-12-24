@@ -39,6 +39,31 @@ minecraft {
                 }
             }
         }
+
+        // In-world tests from src/test; never part of the jar.
+        gameTestServer {
+            workingDirectory project.file('run/gametest')
+            property 'forge.enabledGameTestNamespaces', mod_id
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                    source sourceSets.test
+                }
+            }
+        }
+
+        // Places the drawer consoles in a world, saves pictures to run/visual/screenshots and quits.
+        visual {
+            parent runs.client
+            workingDirectory project.file('run/visual')
+            property 'sce.visual', 'true'
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                    source sourceSets.test
+                }
+            }
+        }
     }
 }
 
