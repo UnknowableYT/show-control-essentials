@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "showcontrolessentials:block/console/etc_hpu_plus"
+    },
+    "facing=east": {
+      "model": "showcontrolessentials:block/console/etc_hpu_plus",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "showcontrolessentials:block/console/etc_hpu_plus",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "showcontrolessentials:block/console/etc_hpu_plus",
+      "y": 270
+    }
+  }
+}

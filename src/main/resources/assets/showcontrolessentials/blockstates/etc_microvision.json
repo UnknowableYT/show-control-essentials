@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "showcontrolessentials:block/console/etc_microvision"
+    },
+    "facing=east": {
+      "model": "showcontrolessentials:block/console/etc_microvision",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "showcontrolessentials:block/console/etc_microvision",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "showcontrolessentials:block/console/etc_microvision",
+      "y": 270
+    }
+  }
+}

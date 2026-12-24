@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:iron_block"
+  },
+  "result": "showcontrolessentials:etc_hog_master_wing_4",
+  "count": 1
+}

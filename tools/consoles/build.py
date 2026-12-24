@@ -5,8 +5,10 @@ tag, language entries and ConsoleModel.java (names and hitboxes). Needs Pillow a
 """
 import json
 import os
+from concurrent.futures import ProcessPoolExecutor
 
 from lib import render
+from etc import ETC
 from models import BUILDERS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -14,8 +16,8 @@ RES = os.path.join(ROOT, "src", "main", "resources")
 MOD = "showcontrolessentials"
 ASSETS, DATA = os.path.join(RES, "assets", MOD), os.path.join(RES, "data", MOD)
 JAVA = os.path.join(ROOT, "src", "main", "java", "dev", "showcontrolessentials", "block", "ConsoleModel.java")
-GENERATED = ("grandma", "ma_")  # what the ids of generated blocks start with
-NAMES = {2: ("left", "right"), 3: ("left", "center", "right")}  # parts as the operator sees them
+GENERATED = ("grandma", "ma_", "etc_")  # what the ids of generated blocks start with
+NAMES = {2: ("left", "right"), 3: ("left", "center", "right"), 4: ("left", "center_left", "center_right", "right")}  # parts as the operator sees them
 
 
 def path(*p):
@@ -45,7 +47,7 @@ def obj_json(cid, suffix):
 
 
 def item_json(c):
-    s = {1: 0.8, 2: 0.62, 3: 0.45}[c.parts]
+    s = {1: 0.8, 2: 0.62, 3: 0.45, 4: 0.38}[c.parts]
     return {
         "parent": "forge:item/default",
         "gui_light": "front",
@@ -106,46 +108,52 @@ def multipart(variants, drawers):
     return {"multipart": cases}
 
 
-def main():
-    cons = []
-    for build in BUILDERS:
-        c = build()
-        c.finish()
-        cons.append(c)
-        wide = c.parts > 1
-        quads = c.write_obj(path(ASSETS, "models", "block", "console", c.id + ".obj"), None, "console.mtl")
-        dump(obj_json(c.id, ""), ASSETS, "models", "block", "console", c.id + ".json")
-        parts = NAMES[c.parts] if wide else ()
-        for i, part in enumerate(parts):
-            c.write_obj(path(ASSETS, "models", "block", "console", "%s_%s.obj" % (c.id, part)), i, "console.mtl", [None])
-            dump(obj_json(c.id, "_" + part), ASSETS, "models", "block", "console", "%s_%s.json" % (c.id, part))
-        drawers = drawer_models(c, parts)
-        c.atlas.save(path(ASSETS, "textures", "block", "console", c.id + ".png"), optimize=True)
-        render(c, (128, 128), yaw=28, pitch=34, fill=.98, ss=4).save(
-            path(ASSETS, "textures", "item", "console", c.id + ".png"), optimize=True)
-        variants = {}
-        for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
-            for part in parts or (None,):
-                v = {"model": "%s:block/console/%s%s" % (MOD, c.id, "_" + part if part else "")}
-                if y:
-                    v["y"] = y
-                variants["facing=" + facing + (",part=" + part if part else "")] = v
-        if drawers:
-            dump(multipart(variants, drawers), ASSETS, "blockstates", c.id + ".json")
-        else:
-            dump({"variants": variants}, ASSETS, "blockstates", c.id + ".json")
-        dump(item_json(c), ASSETS, "models", "item", c.id + ".json")
+def write_console(i):
+    """Writes the assets of one console."""
+    c = (BUILDERS + ETC)[i]()
+    c.finish()
+    wide = c.parts > 1
+    quads = c.write_obj(path(ASSETS, "models", "block", "console", c.id + ".obj"), None, "console.mtl")
+    dump(obj_json(c.id, ""), ASSETS, "models", "block", "console", c.id + ".json")
+    parts = NAMES[c.parts] if wide else ()
+    for i, part in enumerate(parts):
+        c.write_obj(path(ASSETS, "models", "block", "console", "%s_%s.obj" % (c.id, part)), i, "console.mtl", [None])
+        dump(obj_json(c.id, "_" + part), ASSETS, "models", "block", "console", "%s_%s.json" % (c.id, part))
+    drawers = drawer_models(c, parts)
+    c.atlas.save(path(ASSETS, "textures", "block", "console", c.id + ".png"), optimize=True)
+    render(c, (128, 128), yaw=28, pitch=34, fill=.98, ss=4).save(
+        path(ASSETS, "textures", "item", "console", c.id + ".png"), optimize=True)
+    variants = {}
+    for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        for part in parts or (None,):
+            v = {"model": "%s:block/console/%s%s" % (MOD, c.id, "_" + part if part else "")}
+            if y:
+                v["y"] = y
+            variants["facing=" + facing + (",part=" + part if part else "")] = v
+    if drawers:
+        dump(multipart(variants, drawers), ASSETS, "blockstates", c.id + ".json")
+    else:
+        dump({"variants": variants}, ASSETS, "blockstates", c.id + ".json")
+    dump(item_json(c), ASSETS, "models", "item", c.id + ".json")
 
-        conditions = [{"condition": "minecraft:survives_explosion"}]
-        if wide:  # only the left part drops the item
-            conditions.append({"condition": "minecraft:block_state_property", "block": "%s:%s" % (MOD, c.id),
-                               "properties": {"part": "left"}})
-        dump({"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
-            {"type": "minecraft:item", "name": "%s:%s" % (MOD, c.id)}], "conditions": conditions}]},
-            DATA, "loot_tables", "blocks", c.id + ".json")
-        dump({"type": "minecraft:stonecutting", "ingredient": {"item": "minecraft:iron_block"},
-              "result": "%s:%s" % (MOD, c.id), "count": 1}, DATA, "recipes", c.id + ".json")
-        print("%-32s %5d quads  texture %s x%.2f  %.3f x %.3f blocks" % (c.id, quads, c.tex, c.tex_scale, c.W / c.mm, c.D / c.mm))
+    conditions = [{"condition": "minecraft:survives_explosion"}]
+    if wide:  # only the left part drops the item
+        conditions.append({"condition": "minecraft:block_state_property", "block": "%s:%s" % (MOD, c.id),
+                           "properties": {"part": "left"}})
+    dump({"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
+        {"type": "minecraft:item", "name": "%s:%s" % (MOD, c.id)}], "conditions": conditions}]},
+        DATA, "loot_tables", "blocks", c.id + ".json")
+    dump({"type": "minecraft:stonecutting", "ingredient": {"item": "minecraft:iron_block"},
+          "result": "%s:%s" % (MOD, c.id), "count": 1}, DATA, "recipes", c.id + ".json")
+    print("%-36s %5d quads  texture %s x%.2f  %.3f x %.3f blocks" % (c.id, quads, c.tex, c.tex_scale, c.W / c.mm, c.D / c.mm))
+    # Only sizes, hitboxes and names are still needed; drawings cannot go back to the parent process.
+    c.panels, c.faces, c.tiles, c.sw, c.keycache, c.atlas = [], [], [], {}, {}, None
+    return c
+
+
+def main():
+    with ProcessPoolExecutor() as pool:
+        cons = list(pool.map(write_console, range(len(BUILDERS + ETC))))
 
     with open(path(ASSETS, "models", "block", "console", "console.mtl"), "w", newline="\n") as o:
         o.write("# body follows the world light, glow (screens, LEDs) is always lit\n"
@@ -156,7 +164,7 @@ def main():
                                           "conditions": {"items": [{"items": ["minecraft:iron_block"]}]}}},
           "requirements": [["has_iron_block"]],
           "rewards": {"recipes": ["%s:%s" % (MOD, c.id) for c in cons]}},
-         DATA, "advancements", "recipes", "decorations", "grandma_consoles.json")
+         DATA, "advancements", "recipes", "decorations", "consoles.json")
 
     tag = os.path.join(RES, "data", "minecraft", "tags", "blocks", "mineable", "pickaxe.json")
     t = json.load(open(tag, encoding="utf-8"))
@@ -180,9 +188,9 @@ def main():
             new["tooltip.rackworks.%s.2" % c.id] = "Decorative: its sockets do not work"
     dump(new, lang)
 
-    def java_boxes(boxes, indent):
-        return "new double[][] {\n%s\n%s}" % (
-            ",\n".join(indent + "        {%s}" % ", ".join("%s" % x for x in b) for b in boxes), indent)
+    def java_boxes(boxes):
+        """Text, because array literals of this many boxes outgrow the size limit of a static initializer."""
+        return 'boxes("%s")' % "; ".join(" ".join("%g" % x for x in b) for b in boxes)
 
     def rack_java(c):
         if not c.rack:
@@ -193,17 +201,18 @@ def main():
 
     rows = []
     for c in cons:
-        args = ['"%s"' % c.id, "%d" % c.parts, rack_java(c), java_boxes(shape_boxes(c), "    ")]
+        args = ['"%s"' % c.id, "%d" % c.parts, rack_java(c), java_boxes(shape_boxes(c))]
         for d, (u0, u1) in enumerate(c.drawers):
-            args.append("\n            new Drawer(%s, %s, %s,\n            %s)" % (
+            args.append("\n            new Drawer(%s, %s, %s,\n                    %s)" % (
                 round((c.W / 2 - u1) / c.mm, 4), round((c.W / 2 - u0) / c.mm, 4),
-                java_boxes(shape_boxes(c, (d, False)), "            "), java_boxes(shape_boxes(c, (d, True)), "            ")))
+                java_boxes(shape_boxes(c, (d, False))), java_boxes(shape_boxes(c, (d, True)))))
         rows.append("    %s(%s)" % (c.id.upper(), ", ".join(args).replace(", \n", ",\n")))
     with open(path(JAVA), "w", newline="\n") as o:
         o.write("""package dev.showcontrolessentials.block;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -230,11 +239,18 @@ public enum ConsoleModel {
         this.drawers = List.of(drawers);
     }
 
+    /** Reads boxes written as six numbers each, separated by semicolons. */
+    private static double[][] boxes(String text) {
+        return Arrays.stream(text.split("; "))
+                .map(box -> Arrays.stream(box.split(" ")).mapToDouble(Double::parseDouble).toArray())
+                .toArray(double[][]::new);
+    }
+
     public String id() {
         return id;
     }
 
-    /** How many blocks wide the console is (1, 2 or 3); wider ones are built from that many parts. */
+    /** How many blocks wide the console is (1 to 4); wider ones are built from that many parts. */
     public int parts() {
         return parts;
     }

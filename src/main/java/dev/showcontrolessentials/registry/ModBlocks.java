@@ -4,6 +4,7 @@ import dev.showcontrolessentials.MidiInterfaceMod;
 import dev.showcontrolessentials.block.ConsoleBlock;
 import dev.showcontrolessentials.block.ConsoleModel;
 import dev.showcontrolessentials.block.MidiInterfaceBlock;
+import dev.showcontrolessentials.block.QuadConsoleBlock;
 import dev.showcontrolessentials.block.TripleConsoleBlock;
 import dev.showcontrolessentials.block.WideConsoleBlock;
 import dev.showcontrolessentials.compat.RackworksCompat;
@@ -54,7 +55,8 @@ public final class ModBlocks {
                     () -> switch (model.parts()) {
                         case 1 -> new ConsoleBlock(model);
                         case 2 -> new WideConsoleBlock(model);
-                        default -> new TripleConsoleBlock(model);
+                        case 3 -> new TripleConsoleBlock(model);
+                        default -> new QuadConsoleBlock(model);
                     });
             items.put(model, ITEMS.register(model.id(), () -> new BlockItem(block.get(), new Item.Properties())));
         }
