@@ -231,7 +231,7 @@ slider that follows redstone strength.
 ## Building from source
 
 ```powershell
-# Java 17 is required
+# Needs any Java from 8 to 19 to start; Java 17 is downloaded if it is missing
 cd path\to\MinecraftMIDI
 .\gradlew.bat build
 ```
