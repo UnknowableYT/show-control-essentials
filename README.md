@@ -37,7 +37,8 @@ idea: put it on a redstone line, configure it, done.
 - **MIDI Button** - a vanilla-style stone button (place it on a floor, wall or ceiling) that
   sends a momentary Note On/Off (or CC pulse) when right-clicked. It comes in 16 stage
   colours; the colour row in the GUI can be clicked or scrolled.
-- **Decorative grandMA consoles** - 25 detailed, non-working models (see below).
+- **Decorative grandMA consoles and MA network processors** - 30 detailed, non-working models (see below).
+  The rack units among them fit RackWorks racks.
 - Everything appears only in the **Show Control Essentials** creative tab.
 - The MIDI block and button textures are 16x16; the consoles use detailed OBJ models.
 
@@ -110,11 +111,18 @@ Non-working props at 2.33x real size, to match RackWorks desks, with glowing scr
 Most take up two blocks side by side, and full-size consoles three (grandMA3 full-size is 3 blocks wide); placing needs
 room for every part. Models are deeper than a block and reach into the block behind.
 
+- **MA network processors:** MA NSP (1U), MA NPU (3U), grandMA3 processing unit M, L and XL (2U)
 - **grandMA:** full-size, light, ultra-light, micro, pico, replay unit
 - **grandMA2:** full-size, light, ultra-light, replay unit, fader wing, MA onPC command wing,
   MA onPC fader wing
 - **grandMA3:** full-size, full-size CRV, light, light CRV, compact XT, compact, extension,
   replay unit, onPC command wing XT, onPC command wing, onPC fader wing, onPC rack-unit
+
+### Rack units
+
+The replay units, the onPC rack-unit and the network processors are one block wide, at the 2x scale of RackWorks'
+racks. With [RackWorks](https://github.com/G0TH-mmy/RackWorks) installed, right-click an open rack case with one in hand
+to install it, as with RackWorks' own gear. RackWorks is optional: without it they are plain blocks.
 
 The models and screen artwork were made from scratch for this mod. It is a fan project and is not
 affiliated with or endorsed by MA Lighting; grandMA is their trademark.
@@ -266,6 +274,9 @@ Pillow and numpy:
 ```powershell
 python tools\consoles\build.py
 ```
+
+The in-world tests run with `.\gradlew.bat runGameTestServer`. To run them with RackWorks too, put a copy of its jar with
+the official (Mojang) member names in `extmods-dev/` and add `-Prackworks`.
 
 The MIDI logic can be tested without Minecraft:
 

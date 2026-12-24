@@ -204,6 +204,24 @@ def ma2_replay(d, W, H, rng):
     grid(d, 2, H * .66, W, H * .96, 6, 2, lambda c, r: (170, 40, 60) if c % 2 else (60, 60, 160), 5)
 
 
+def ma2_npu(d, W, H, rng):
+    d.rectangle((0, 0, W, H), fill=(8, 8, 10))
+    d.rectangle((0, 0, W, H * .1), fill=(232, 190, 40))
+    d.text((W * .03, H * .05), "NPU", font=font(H * .08), fill=(20, 20, 20), anchor="lm")
+    for i in range(8):
+        y = H * (.16 + i * .095)
+        dash(d, W * .03, y + H * .03, W * .08, (225, 225, 230), 3)
+        d.rectangle((W * .15, y, W * .78, y + H * .07), fill=(24, 26, 50))
+        d.rectangle((W * .15, y, W * (.2 + .5 * rng.random()), y + H * .07), fill=(50, 90, 225))
+    grid(d, W * .82, H * .16, W * .98, H * .9, 1, 4, lambda c, r: (232, 190, 40) if r == 0 else (52, 52, 58), 5)
+
+
+def ma_nsp_lcd(d, W, H, rng):
+    d.rectangle((0, 0, W, H), fill=(120, 200, 70))
+    for i, line in enumerate(("MA Lighting   NSP", "DMX 1-4   Link OK")):
+        d.text((W * .04, H * (.28 + i * .46)), line, font=font(H * .38), fill=(20, 50, 16), anchor="lm")
+
+
 # ---- grandMA3 -----------------------------------------------------------------------------
 def _ma3_frame(d, W, H):
     d.rectangle((0, 0, W, H), fill=(14, 15, 18))

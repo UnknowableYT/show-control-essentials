@@ -6,6 +6,7 @@ import dev.showcontrolessentials.block.ConsoleModel;
 import dev.showcontrolessentials.block.MidiInterfaceBlock;
 import dev.showcontrolessentials.block.TripleConsoleBlock;
 import dev.showcontrolessentials.block.WideConsoleBlock;
+import dev.showcontrolessentials.compat.RackworksCompat;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -17,6 +18,7 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.Supplier;
 
 public final class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS =
@@ -35,14 +37,19 @@ public final class ModBlocks {
             ITEMS.register("midi_button", () -> new BlockItem(MIDI_BUTTON.get(), new Item.Properties()));
 
     /** Decorative consoles, in creative tab order. */
-    public static final Map<ConsoleModel, RegistryObject<Item>> CONSOLE_ITEMS = registerConsoles();
+    public static final Map<ConsoleModel, Supplier<Item>> CONSOLE_ITEMS = registerConsoles();
 
     private ModBlocks() {
     }
 
-    private static Map<ConsoleModel, RegistryObject<Item>> registerConsoles() {
-        Map<ConsoleModel, RegistryObject<Item>> items = new EnumMap<>(ConsoleModel.class);
+    private static Map<ConsoleModel, Supplier<Item>> registerConsoles() {
+        Map<ConsoleModel, Supplier<Item>> items = new EnumMap<>(ConsoleModel.class);
         for (ConsoleModel model : ConsoleModel.values()) {
+            RegistryObject<Block> gear = RackworksCompat.register(BLOCKS, ITEMS, model);
+            if (gear != null) {
+                items.put(model, () -> gear.get().asItem());
+                continue;
+            }
             RegistryObject<Block> block = BLOCKS.register(model.id(),
                     () -> switch (model.parts()) {
                         case 1 -> new ConsoleBlock(model);

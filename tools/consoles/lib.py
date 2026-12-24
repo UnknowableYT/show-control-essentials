@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 # Consoles are drawn 2.33x real size so they sit in scale with RackWorks desks.
 SCALE = 2.33  # grandMA3 full size is 3 blocks wide
-MM = 1000 / SCALE  # model mm per block
+RACK_SCALE = 2.0  # RackWorks' racks are 2x: a 482 mm front is 0.965 blocks
 
 SS = 4  # supersampling of baked panels
 
@@ -67,9 +67,11 @@ def clip_poly(pts, uvs, axis, value, keep_less):
 
 
 class Console:
-    def __init__(self, cid, name, width, depth, density=1.6, tex=(1024, 512), seed=1):
+    def __init__(self, cid, name, width, depth, density=1.6, tex=(1024, 512), seed=1, scale=SCALE):
         self.id, self.name, self.W, self.D = cid, name, width, depth
         self.density, self.tex = density, tex
+        self.mm = 1000 / scale  # model mm per block
+        self.rack = None  # (rack units, w of the back of the ears) for 19-inch gear
         self.faces, self.tiles, self.panels = [], [], []
         self.layer = None  # None: fixed parts; (drawer index, open?): only drawn in that state
         self.layer_boxes = {}
@@ -307,12 +309,12 @@ class Console:
         """Operator mm -> block units of a north-facing block."""
         u, v, w = p[0] - self.W / 2, p[1], p[2] - self.D / 2
         off = 0.5 if part is None else 1 - self.parts / 2 + part  # part None: the whole console
-        return off - u / MM, v / MM, 0.5 + w / MM
+        return off - u / self.mm, v / self.mm, 0.5 + w / self.mm
 
     @property
     def parts(self):
         """Blocks the console spans side by side."""
-        return max(1, math.ceil(self.W / MM - 1e-6))
+        return max(1, math.ceil(self.W / self.mm - 1e-6))
 
     def closed(self):
         """Layers of the console with every drawer shut."""
@@ -328,10 +330,10 @@ class Console:
                 continue
             pts, uvs = f.pts, f.uvs
             if part is not None and self.parts > 1:
-                lo = self.W / 2 + (part - self.parts / 2) * MM
+                lo = self.W / 2 + (part - self.parts / 2) * self.mm
                 pts, uvs = clip_poly(pts, uvs, 0, lo, False)
                 if len(pts) >= 3:
-                    pts, uvs = clip_poly(pts, uvs, 0, lo + MM, True)
+                    pts, uvs = clip_poly(pts, uvs, 0, lo + self.mm, True)
                 if len(pts) < 3 or np.linalg.norm(newell(pts)) < 1e-6:
                     continue
             t = f.tile

@@ -2,7 +2,7 @@
 import math
 
 import art
-from lib import Console, mul
+from lib import RACK_SCALE, Console, mul
 
 # ---- grandMA (series 1) --------------------------------------------------------------------
 G1 = (92, 97, 101)
@@ -259,6 +259,13 @@ def grandma1_pico():
     return c
 
 
+def rack_unit(cid, name, depth, units, density, seed, tex=(512, 512)):
+    """19-inch gear at the scale of RackWorks' racks; rack() draws its chassis."""
+    c = Console(cid, name, 482, depth, density, tex=tex, seed=seed, scale=RACK_SCALE)
+    c.rack = (units, 4)
+    return c
+
+
 def rack(c, height, color=(40, 41, 43), handles=False, body_w=440):
     W, D = c.W, c.D
     dw = (W - body_w) / 2
@@ -278,7 +285,7 @@ def rack(c, height, color=(40, 41, 43), handles=False, body_w=440):
 
 
 def grandma1_replay():
-    c = Console("grandma1_replay_unit", "grandMA replay unit", 482, 430, 1.0, seed=16)
+    c = rack_unit("grandma1_replay_unit", "grandMA replay unit", 430, 3, 1.0, 16)
     g = (84, 86, 90)
     p, r = rack(c, 132, g, handles=True)
     art.rear(r, "ma1")
@@ -521,7 +528,7 @@ def ma2_console(cid, name, W, model, lamps, seed):
 
 
 def grandma2_replay():
-    c = Console("grandma2_replay_unit", "grandMA2 replay unit", 485, 445, 1.1, seed=24)
+    c = rack_unit("grandma2_replay_unit", "grandMA2 replay unit", 445, 3, 1.1, 24)
     p, r = rack(c, 130, (50, 51, 55), handles=True)
     for i in range(6):
         art.xlr(r, 330 - i * 28, 34, 11)
@@ -943,10 +950,17 @@ def ma3_onpc_fader():
     return c
 
 
-def ma3_rackunit(replay):
-    c = Console("grandma3_replay_unit" if replay else "grandma3_onpc_rack_unit",
-                "grandMA3 replay unit" if replay else "grandMA3 onPC rack-unit", 482, 372 if replay else 249, .95,
-                tex=(1024, 256), seed=42 + replay)
+def ma3_rackunit(kind):
+    """The 2U family: replay unit, onPC rack-unit and the processing units, whose fronts differ by one word."""
+    cid, name, depth, seed, mark = {
+        "onpc": ("grandma3_onpc_rack_unit", "grandMA3 onPC rack-unit", 249, 42, "onPC"),
+        "replay": ("grandma3_replay_unit", "grandMA3 replay unit", 372, 43, None),
+        "M": ("grandma3_processing_unit_m", "grandMA3 processing unit M", 372, 44, "M"),
+        "L": ("grandma3_processing_unit_l", "grandMA3 processing unit L", 372, 45, "L"),
+        "XL": ("grandma3_processing_unit_xl", "grandMA3 processing unit XL", 372, 46, "XL"),
+    }[kind]
+    processing = kind in ("M", "L", "XL")
+    c = rack_unit(cid, name, depth, 2, .95, seed, tex=(1024, 256))
     p, r = rack(c, 88, (38, 38, 41))
     x0, x1 = 30, 292
     p.rect(x0, 10, x1 - x0, 68, (14, 14, 15), 2)
@@ -960,8 +974,10 @@ def ma3_rackunit(replay):
             a += 7.2
         y += 6.2
         row += 1
-    if not replay:
-        p.text(104, 46, "onPC", 30, (88, 89, 94))
+    if processing:
+        p.text(x1 - 12, 30, mark, 30, (150, 151, 156), anchor="rm")
+    elif mark:
+        p.text(104, 46, mark, 30, (88, 89, 94))
     p.screen(306, 15, 106, 62, art.ma3_rack, 4, .8)
     for i, ch in enumerate("MA"):
         p.rect(424 + i * 15, 62, 14, 14, (205, 36, 50))
@@ -969,15 +985,109 @@ def ma3_rackunit(replay):
     p.circle(438, 46, 4, (12, 12, 13), outline=(150, 152, 156), lw=1)
     art.usb(p, 438, 32, 1)
     art.usb(p, 438, 20, 1)
-    p.text(360, 6.5, "grandMA3 " + ("replay unit" if replay else "onPC rack-unit"), 4.5, (200, 202, 208), False)
+    p.text(360, 6.5, "grandMA3 processing unit" if processing else name, 4.5, (200, 202, 208), False)
     m = r.L / 2
+    if processing:
+        art.ether(r, 26, m + 20, 2)
+        for i in range(8):
+            art.xlr(r, 22 + i * 25, m - 16, 10)
+        art.usb(r, 84, m + 20, 2)
+        art.warning(r, 160, m + 20)
+        r.text(236, m + 14, "grandMA3", 8, (200, 202, 208))
+        for i, ch in enumerate("MA"):
+            r.rect(222 + i * 15, m - 14, 14, 14, (205, 36, 50))
+            r.text(229 + i * 15, m - 6.6, ch, 11, (245, 235, 236))
+        art.fan(r, 318, m, 33)
+        r.rect(389, m + 12, 18, 18, (190, 34, 40), 1, outline=(20, 20, 21), lw=1)
+        r.circle(398, m - 14, 13, (24, 24, 26), outline=(90, 90, 93), lw=1)
+        r.circle(398, m - 14, 8, (205, 170, 50))
+        r.circle(398, m - 14, 6, (16, 16, 18))
+        return c
     art.power(r, 398, m)
-    for i in range(6 if replay else 3):
+    for i in range(6 if kind == "replay" else 3):
         art.xlr(r, 350 - i * 25, m, 10)
     art.ether(r, 168, m, 2)
     art.usb(r, 100, m + 10, 2)
     art.dsub(r, 104, m - 10, 30)
     art.fan(r, 44, m, 26)
+    return c
+
+
+# ---- network processing units of the first two series --------------------------------------
+def ma_nsp():
+    """Network signal processor of the first grandMA: 1U, 180 mm deep."""
+    c = rack_unit("ma_nsp", "MA NSP", 180, 1, .8, 51, tex=(1024, 128))
+    g, ink = (104, 112, 108), (222, 226, 222)
+    p, r = rack(c, 43.5, g)
+    p.rect(34, 13, 14, 19, (20, 20, 21), 1, outline=(60, 62, 62), lw=1)
+    p.rect(36, 23, 10, 7, (44, 44, 46), 1)
+    for i, ch in enumerate("MA"):
+        p.rect(58 + i * 11, 22, 10, 10, (214, 218, 216))
+        p.text(63 + i * 11, 27.2, ch, 8, (60, 66, 63))
+    p.text(69, 14, "LIGHTING", 4.6, ink)
+    for a, word, tint in ((96, "MOUSE", (70, 150, 90)), (116, "KEYBOARD", (120, 80, 160))):
+        p.circle(a, 24, 6.5, (28, 28, 30), outline=(150, 152, 152), lw=.8)
+        p.circle(a, 24, 4.4, tint)
+        p.text(a, 10, word, 3, ink)
+    art.dsub(p, 146, 24, 26, (40, 70, 160))
+    p.text(146, 10, "VGA", 3, ink)
+    for i in range(3):
+        for j in range(4):
+            p.rect(172 + i * 16, 11 + j * 6.4, 13, 3, (14, 15, 15), 1.4)
+    p.circle(228, 24, 1.4, (8, 8, 9))
+    p.text(228, 10, "RESET", 3, ink)
+    p.screen(240, 16, 76, 17, art.ma_nsp_lcd, 2.5, .55, H=1.2)
+    p.text(278, 8.5, "NETWORK SIGNAL PROCESSOR", 4, ink)
+    k = dict(w=9, h=8, color=(58, 62, 60), legend=ink, H=3)
+    p.keys(330, 17, 1, 2, 1, 11, **k)
+    p.key(346, 22, **k)
+    p.key(359, 22, **k)
+    p.text(346, 32, "PREV", 3, ink)
+    p.text(359, 32, "NEXT", 3, ink)
+    p.knob(386, 23, 10.5, H=11, color=(66, 70, 68), dimple=(.3, .4))
+    p.text(386, 7.5, "DATA ENTRY", 3, ink)
+    for i, (word, led) in enumerate((("DATA", (90, 230, 90)), ("LINK", (90, 230, 90)), ("ACTIVE", (250, 180, 50)), ("POWER", (90, 230, 90)))):
+        p.circle(412, 34 - i * 7, 1.7, led)
+        p.text(417, 34 - i * 7, word, 3.4, ink, anchor="lm")
+    m = r.L / 2
+    art.fan(r, 24, m, 16)
+    art.ether(r, 62, m, 1)
+    r.text(94, m + 6, "230 V", 5, ink)
+    art.warning(r, 118, m - 6)
+    for i in range(6):
+        art.xlr(r, 176 + i * 26, m, 10)
+    r.text(342, m, "CE", 8, ink)
+    art.power(r, 388, m)
+    return c
+
+
+def ma2_npu():
+    """Network processing unit of the grandMA2: 3U with two front handles."""
+    c = rack_unit("ma_npu", "MA NPU", 332, 3, 1.1, 52)
+    p, r = rack(c, 131.5, (50, 51, 55), handles=True)
+    p.rect(40, 8, 402, 115, (42, 43, 47), 3)
+    p.circle(62, 100, 8, (18, 18, 20), outline=(150, 152, 156), lw=1.2)
+    p.circle(62, 100, 3, (60, 200, 90))
+    for i in range(2):
+        art.usb(p, 62, 40 - i * 13, 1)
+    p.circle(80, 33, 2.6, (8, 8, 9), outline=(150, 152, 156), lw=.8)
+    for i, ch in enumerate("MA"):
+        p.rect(118 + i * 41, 48, 39, 42, (35, 36, 39), outline=(66, 67, 72), lw=1)
+        p.text(137.5 + i * 41, 70, ch, 34, (58, 59, 64))
+    p.text(158, 32, "NPU", 10, (190, 192, 198))
+    p.text(158, 20, "network processing unit", 5.5, (170, 172, 178), False)
+    p.screen(250, 20, 156, 92, art.ma2_npu, 5, .95)
+    for i in range(8):
+        art.xlr(r, 28 + i * 28, 34, 11)
+    art.ether(r, 30, 92, 1)
+    art.usb(r, 64, 92, 1)
+    art.warning(r, 124, 92)
+    art.fan(r, 288, 76, 34)
+    art.power(r, 352, 92, True)
+    r.circle(352, 46, 13, (30, 30, 32))
+    r.circle(352, 46, 11.5, (205, 206, 210))
+    r.circle(352, 46, 7, (90, 91, 95))
+    r.rect(388, 80, 16, 24, (16, 16, 17), 1, outline=(120, 120, 122), lw=1)
     return c
 
 
@@ -1002,9 +1112,14 @@ BUILDERS = [
     lambda: ma3_compact(True),
     lambda: ma3_compact(False),
     ma3_extension,
-    lambda: ma3_rackunit(True),
+    lambda: ma3_rackunit("replay"),
     lambda: ma3_onpc_command(True),
     lambda: ma3_onpc_command(False),
     ma3_onpc_fader,
-    lambda: ma3_rackunit(False),
+    lambda: ma3_rackunit("onpc"),
+    ma_nsp,
+    ma2_npu,
+    lambda: ma3_rackunit("M"),
+    lambda: ma3_rackunit("L"),
+    lambda: ma3_rackunit("XL"),
 ]
